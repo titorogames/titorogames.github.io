@@ -1,0 +1,94 @@
+[
+  {
+    "id": "loopingdots",
+    "name": {
+      "en": "Looping Dots : Color Sort",
+      "ko": "루핑도츠",
+      "ja": "ルーピングドッツ：カラーソート",
+      "zh": "循环点点：颜色分类"
+    },
+    "tagline": {
+      "en": "Relaxing pixel-art belt puzzle",
+      "ko": "벨트를 따라 픽셀 아트를 완성하는 힐링 퍼즐",
+      "ja": "ベルトでドットを運んでピクセルアートを完成させる癒やしパズル",
+      "zh": "沿着传送带拼出像素画的治愈系益智游戏"
+    },
+    "icon": "images/loopingdots/icon.webp",
+    "banner": "images/loopingdots/feature.webp",
+    "color": "#7dd8a3",
+    "android_url": "https://play.google.com/store/apps/details?id=com.titorogames.loopingdots",
+    "ios_url": "",
+    "released": true,
+    "featured": true,
+    "rank": 1
+  },
+  {
+    "id": "avaava",
+    "name": {
+      "en": "AkuAku Avatar Maker 2",
+      "ko": "아꾸아꾸 아바타 메이커 2",
+      "ja": "アクアク アバターメーカー 2",
+      "zh": "阿库阿库头像制作 2"
+    },
+    "tagline": {
+      "en": "Dress up and customize your own cute avatar",
+      "ko": "나만의 귀여운 아바타를 자유롭게 꾸며 보세요",
+      "ja": "自分だけの可愛いアバターを自由に着せ替えよう",
+      "zh": "自由搭配，打造专属你的可爱虚拟形象"
+    },
+    "icon": "images/avaava/icon.webp",
+    "banner": "",
+    "color": "#6fd2b0",
+    "android_url": "https://play.google.com/store/apps/details?id=com.titorogames.avaava",
+    "ios_url": "",
+    "released": true,
+    "featured": true,
+    "rank": 2
+  },
+  {
+    "id": "metaldetectingdog2",
+    "name": {
+      "en": "Metal Detecting Dog 2",
+      "ko": "메탈 디텍팅 도그 2",
+      "ja": "メタルディテクティングドッグ 2",
+      "zh": "寻宝探测犬 2"
+    },
+    "tagline": {
+      "en": "Hunt for buried treasure on the beach with your pup",
+      "ko": "강아지와 함께 해변에 숨겨진 보물을 찾아 떠나는 탐험",
+      "ja": "ワンちゃんと一緒に浜辺の隠れたお宝を探し出そう",
+      "zh": "和小狗一起在海滩探寻埋藏的宝藏"
+    },
+    "icon": "images/metaldetectingdog2/icon.webp",
+    "banner": "",
+    "color": "#1fb6e6",
+    "android_url": "https://play.google.com/store/apps/details?id=com.titorogames.metaldetectingdog2",
+    "ios_url": "",
+    "released": false,
+    "featured": false,
+    "rank": 3
+  },
+  {
+    "id": "crazybattlesimulator",
+    "name": {
+      "en": "Crazy Battle Simulator",
+      "ko": "크레이지 배틀 시뮬레이터",
+      "ja": "クレイジーバトルシミュレーター",
+      "zh": "疯狂战斗模拟器"
+    },
+    "tagline": {
+      "en": "Place wacky units and win hilarious auto-battles",
+      "ko": "다양한 직업을 배치해 자동 전투로 이기는 유쾌한 퍼즐",
+      "ja": "ユニークなジョブを配置してオートバトルで勝利するパズル",
+      "zh": "排兵布阵，体验爆笑自动战斗的策略益智游戏"
+    },
+    "icon": "images/crazybattlesimulator/icon.webp",
+    "banner": "",
+    "color": "#4e5d3c",
+    "android_url": "https://play.google.com/store/apps/details?id=com.titorogames.crazybattlesimulator",
+    "ios_url": "",
+    "released": false,
+    "featured": false,
+    "rank": 4
+  }
+]

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Titoro Games</title>
-<meta name="description" content="Titoro Games is an indie studio that keeps digging for fun across every genre, from puzzles to defense, action, clickers and roguelikes. Our first game is Looping Dots : Color Sort.">
+<meta name="description" content="Titoro Games is an indie studio that keeps digging for fun across every genre, from puzzles to defense, action, clickers and roguelikes.">
 <meta property="og:title" content="Titoro Games">
-<meta property="og:description" content="We dig until we strike fun. Now making Looping Dots : Color Sort.">
+<meta property="og:description" content="We dig until we strike fun.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://titorogames.github.io/">
 <meta property="og:image" content="https://titorogames.github.io/images/loopingdots/feature.jpg">
@@ -15,60 +15,241 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root {
-    --bg:#faf8ff; --fg:#2d2a3e; --muted:#6d6886; --accent:#7a5cf0; --accent-ink:#fff;
+    --bg:#faf8ff; --fg:#2d2a3e; --muted:#5e5975; --accent:#6b4ce6; --accent-ink:#fff;
     --card:#fff; --line:#e6e1f5; --soft:#f2eefc; --shadow:0 1px 2px rgba(45,42,62,.04), 0 8px 24px rgba(45,42,62,.06);
+    --focus:0 0 0 3px rgba(107,76,230,.38);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg:#17151f; --fg:#ece9f7; --muted:#a39fbb; --accent:#a48cff; --accent-ink:#17151f;
+      --bg:#17151f; --fg:#ece9f7; --muted:#a8a4c0; --accent:#a48cff; --accent-ink:#17151f;
       --card:#211e2c; --line:#332f43; --soft:#2a2638; --shadow:none;
+      --focus:0 0 0 3px rgba(164,140,255,.45);
     }
   }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif; -webkit-text-size-adjust:100%; }
+  html { scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto; }
+  }
+  body {
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","Yu Gothic UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
   a { color:var(--accent); }
   img { display:block; max-width:100%; height:auto; }
+  button { font:inherit; color:inherit; }
+  a:focus-visible, button:focus-visible { outline:none; box-shadow:var(--focus); }
   .wrap { max-width:880px; margin:0 auto; padding:0 16px; }
 
-  header.top { padding:20px 0; }
-  header.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .brand { display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:1.1rem; color:var(--fg); text-decoration:none; letter-spacing:-.01em; white-space:nowrap; }
-  .brand img { width:36px; height:36px; border-radius:10px; }
-  nav a { color:var(--muted); text-decoration:none; font-size:.95rem; margin-left:18px; }
-  nav a:hover { color:var(--fg); }
+  /* Header & Language Switcher */
+  header.top { padding:14px 0; }
+  header.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .brand { display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:1.05rem; color:var(--fg); text-decoration:none; letter-spacing:-.01em; white-space:nowrap; min-height:48px; }
+  .brand img { width:36px; height:36px; border-radius:10px; flex:none; }
+  .header-right { display:flex; align-items:center; gap:4px; margin-left:auto; }
+  nav { display:flex; align-items:center; gap:2px; }
+  nav a {
+    color:var(--muted); text-decoration:none; font-size:.94rem;
+    padding:0 10px; min-height:48px; display:inline-flex; align-items:center; border-radius:10px;
+  }
+  nav a:hover { color:var(--fg); background:var(--soft); }
 
-  .hero { padding:40px 0 48px; display:flex; align-items:center; gap:32px; }
-  .hero .logo { width:160px; height:160px; border-radius:36px; flex:none; box-shadow:var(--shadow); }
-  @media (max-width:600px) { .hero { flex-direction:column; align-items:flex-start; gap:20px; } .hero .logo { width:112px; height:112px; border-radius:26px; } }
-  .hero h1 { margin:0 0 10px; font-size:clamp(2rem,6vw,2.75rem); line-height:1.15; letter-spacing:-.02em; }
-  .hero p { margin:0; color:var(--muted); font-size:1.1rem; max-width:34em; }
+  .lang-switcher { position:relative; }
+  .lang-btn {
+    display:inline-flex; align-items:center; gap:6px;
+    min-height:48px; padding:0 12px;
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    color:var(--fg); font-size:.9rem; font-weight:600; cursor:pointer; white-space:nowrap;
+  }
+  .lang-btn:hover { background:var(--soft); }
+  .lang-btn svg { width:18px; height:18px; flex:none; color:var(--muted); }
+  .lang-btn .chevron { width:14px; height:14px; transition:transform .15s ease; }
+  .lang-btn[aria-expanded="true"] .chevron { transform:rotate(180deg); }
+  .lang-menu {
+    position:absolute; right:0; top:calc(100% + 6px); z-index:40;
+    min-width:152px; padding:6px;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    box-shadow:0 10px 28px rgba(20,16,38,.16);
+  }
+  .lang-menu[hidden] { display:none; }
+  .lang-item {
+    width:100%; min-height:48px; padding:0 12px;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:none; border:none; border-radius:10px; cursor:pointer;
+    text-align:left; font-size:.94rem; color:var(--fg);
+  }
+  .lang-item:hover { background:var(--soft); }
+  .lang-item.is-active { background:var(--soft); color:var(--accent); font-weight:700; }
+  .lang-item .check { opacity:0; font-size:.95rem; }
+  .lang-item.is-active .check { opacity:1; }
 
-  section { padding:0 0 56px; }
-  .label { margin:0 0 14px; color:var(--muted); font-size:.8rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+  /* Hero */
+  .hero { padding:24px 0 36px; display:flex; align-items:center; gap:28px; }
+  .hero .logo { width:144px; height:144px; border-radius:32px; flex:none; box-shadow:var(--shadow); }
+  @media (max-width:600px) {
+    .hero { flex-direction:column; align-items:flex-start; gap:16px; padding:16px 0 28px; }
+    .hero .logo { width:96px; height:96px; border-radius:22px; }
+  }
+  .hero h1 { margin:0 0 8px; font-size:clamp(1.75rem,6vw,2.6rem); line-height:1.18; letter-spacing:-.02em; }
+  .hero p { margin:0; color:var(--muted); font-size:1.02rem; max-width:34em; }
 
-  .game { background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:var(--shadow); }
-  .game .banner { aspect-ratio:1024/500; background:var(--soft); }
-  .game .banner img { width:100%; height:100%; object-fit:cover; }
-  .game .body { padding:24px; display:grid; grid-template-columns:1fr; gap:24px; }
-  .title-row { display:flex; gap:14px; align-items:center; }
-  .title-row img { width:64px; height:64px; border-radius:15px; flex:none; }
-  .title-row h2 { margin:0; font-size:1.35rem; line-height:1.25; }
-  .title-row .genre { margin:2px 0 0; color:var(--muted); font-size:.92rem; }
-  .desc { margin-top:16px; }
-  .desc p { margin:0 0 12px; }
-  .desc ul { margin:0; padding:0 0 0 1.1em; color:var(--muted); }
-  .desc li { margin:2px 0; }
+  section { padding:0 0 48px; }
+  .label { margin:0 0 14px; color:var(--muted); font-size:.82rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+  .sublabel { margin:24px 0 12px; color:var(--muted); font-size:.82rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
 
-  .shots { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; align-self:start; }
-  .shots img { width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:12px; border:1px solid var(--line); background:var(--soft); }
+  /* Carousel */
+  .carousel { position:relative; }
+  .carousel-stage { position:relative; }
+  .carousel-viewport { overflow:hidden; border-radius:20px; }
+  .carousel-track {
+    display:flex;
+    transition:transform .42s cubic-bezier(.22,.61,.36,1);
+    will-change:transform;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-track { transition:none; }
+  }
+  .slide { flex:0 0 100%; min-width:100%; }
 
-  .actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; }
-  .btn { display:inline-flex; align-items:center; gap:10px; padding:12px 20px; border-radius:12px; background:var(--accent); color:var(--accent-ink); font-weight:600; text-decoration:none; }
-  .btn svg { width:20px; height:20px; flex:none; }
-  .btn { white-space:nowrap; }
-  .btn:hover { filter:brightness(1.05); }
-  .btn.is-soon { background:var(--soft); color:var(--muted); pointer-events:none; }
-  .actions a.plain { color:var(--muted); font-size:.9rem; }
+  .featured-card {
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    overflow:hidden; box-shadow:var(--shadow);
+  }
+  .slide-media-link { display:block; text-decoration:none; color:inherit; }
+  .slide-banner {
+    aspect-ratio:1024/500;
+    background:var(--soft);
+    position:relative;
+    overflow:hidden;
+  }
+  .slide-banner img { width:100%; height:100%; object-fit:cover; }
+
+  /* Generated Banner Fallback (icon + representative color) */
+  .slide-banner.is-generated {
+    background:
+      radial-gradient(circle at 85% 20%, rgba(255,255,255,.32) 0%, rgba(255,255,255,0) 48%),
+      radial-gradient(circle at 15% 90%, rgba(0,0,0,.16) 0%, rgba(0,0,0,0) 50%),
+      linear-gradient(135deg, var(--panel-color), color-mix(in srgb, var(--panel-color) 68%, #1e1b2e));
+    display:flex; align-items:center; justify-content:center; padding:20px 24px;
+  }
+  .generated-inner {
+    display:flex; align-items:center; gap:20px; max-width:90%;
+  }
+  .slide-banner .generated-icon {
+    width:clamp(72px, 16vw, 120px); height:clamp(72px, 16vw, 120px);
+    object-fit:cover; border-radius:24px; flex:none;
+    box-shadow:0 10px 24px rgba(0,0,0,.22); border:3px solid rgba(255,255,255,.65);
+  }
+  .generated-copy { display:flex; flex-direction:column; gap:4px; color:#fff; text-shadow:0 1px 6px rgba(0,0,0,.28); min-width:0; }
+  .generated-title { font-size:clamp(1.15rem, 3.6vw, 1.85rem); font-weight:800; line-height:1.2; letter-spacing:-.01em; }
+  .generated-sub { font-size:clamp(.86rem, 2.2vw, 1.02rem); opacity:.95; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+  .featured-body {
+    padding:16px 18px; display:flex; flex-direction:column; gap:14px;
+  }
+  .featured-meta { display:flex; align-items:center; gap:12px; min-width:0; }
+  .featured-icon { width:52px; height:52px; border-radius:13px; flex:none; border:1px solid var(--line); }
+  .featured-text { min-width:0; }
+  .featured-text h3 { margin:0; font-size:1.12rem; line-height:1.3; }
+  .featured-text p { margin:2px 0 0; color:var(--muted); font-size:.92rem; line-height:1.4; }
+  .featured-cta { display:flex; }
+
+  .btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    min-height:48px; padding:0 18px; border-radius:12px;
+    background:var(--accent); color:var(--accent-ink);
+    font-weight:700; font-size:.95rem; text-decoration:none; white-space:nowrap;
+  }
+  .btn svg { width:19px; height:19px; flex:none; }
+  .btn:hover { filter:brightness(1.06); }
+  .btn.is-soon { background:var(--soft); color:var(--muted); pointer-events:none; cursor:default; }
+  @media (max-width:599px) {
+    .featured-cta .btn { width:100%; }
+  }
+  @media (min-width:600px) {
+    .featured-body { flex-direction:row; align-items:center; justify-content:space-between; padding:18px 22px; }
+  }
+
+  .carousel-arrow {
+    position:absolute; top:28%; transform:translateY(-50%); z-index:5;
+    width:48px; height:48px; border-radius:50%;
+    border:1px solid var(--line); background:rgba(255,255,255,.92); color:#2d2a3e;
+    display:inline-flex; align-items:center; justify-content:center;
+    cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    .carousel-arrow { background:rgba(33,30,44,.9); color:#ece9f7; }
+  }
+  .carousel-arrow:hover { filter:brightness(1.04); }
+  .carousel-arrow svg { width:22px; height:22px; }
+  .carousel-prev { left:10px; }
+  .carousel-next { right:10px; }
+  @media (min-width:600px) {
+    .carousel-arrow { top:38%; }
+  }
+
+  .carousel-dots { display:flex; justify-content:center; align-items:center; gap:2px; margin-top:6px; }
+  .dot-btn {
+    width:48px; height:48px; border:none; background:none; padding:0;
+    display:inline-flex; align-items:center; justify-content:center; cursor:pointer; border-radius:50%;
+  }
+  .dot-pip {
+    width:9px; height:9px; border-radius:99px; background:var(--line);
+    transition:width .2s ease, background-color .2s ease;
+  }
+  .dot-btn.is-active .dot-pip { width:24px; background:var(--accent); }
+
+  /* All Games Grid */
+  .games-grid {
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:12px;
+  }
+  @media (min-width:560px) {
+    .games-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; }
+  }
+  @media (min-width:760px) {
+    .games-grid { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  }
+
+  .game-tile {
+    display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px;
+    padding:16px 12px 14px; min-height:148px;
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    text-decoration:none; color:var(--fg); box-shadow:var(--shadow);
+    transition:transform .16s ease, border-color .16s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .game-tile { transition:none; }
+  }
+  a.game-tile:hover { transform:translateY(-2px); border-color:var(--accent); }
+  .game-tile.is-soon { opacity:.76; cursor:default; pointer-events:none; }
+
+  .tile-icon-wrap { position:relative; width:84px; height:84px; }
+  .tile-icon {
+    width:84px; height:84px; border-radius:20px; object-fit:cover;
+    border:1px solid var(--line); background:var(--soft);
+  }
+  .game-tile.is-soon .tile-icon { filter:grayscale(.25); }
+  .badge-soon {
+    position:absolute; left:50%; bottom:-6px; transform:translateX(-50%);
+    background:var(--fg); color:var(--bg);
+    font-size:.7rem; font-weight:700; line-height:1; letter-spacing:.02em;
+    padding:5px 8px; border-radius:99px; white-space:nowrap;
+    box-shadow:0 2px 6px rgba(0,0,0,.18);
+  }
+  .tile-name {
+    font-size:.93rem; font-weight:700; line-height:1.3;
+    word-break:keep-all; overflow-wrap:anywhere;
+  }
+
+  .games-notice {
+    margin:0; padding:18px 20px; border-radius:16px;
+    background:var(--card); border:1px solid var(--line); color:var(--muted);
+  }
 
   .about p:not(.label) { margin:0; max-width:40em; }
 
@@ -78,16 +259,15 @@
   footer a { color:var(--muted); }
   footer a:hover { color:var(--fg); }
 
-  @media (min-width:720px) {
-    .game .body { grid-template-columns:1.1fr 1fr; padding:32px; gap:32px; }
-    .game .body .actions { grid-column:1 / -1; }
+  @media (max-width:480px) {
+    nav a { padding:0 7px; font-size:.88rem; }
+    .lang-btn { padding:0 10px; font-size:.86rem; }
   }
-  @media (max-width:420px) {
-    nav a { margin-left:12px; font-size:.9rem; }
-    .shots { gap:8px; }
-    .shots img { border-radius:8px; }
-    .game .body { padding:20px; }
-    .btn { padding:12px 16px; font-size:.95rem; }
+  @media (max-width:390px) {
+    header.top .wrap { gap:6px; }
+    .brand { font-size:.98rem; gap:8px; }
+    .brand img { width:32px; height:32px; }
+    nav a { padding:0 6px; font-size:.84rem; }
   }
 </style>
 </head>
@@ -96,81 +276,70 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="images/titoro/logo.webp" width="36" height="36" alt="">Titoro Games</a>
-    <nav><a href="#games">Games</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <div class="header-right">
+      <nav aria-label="Main">
+        <a href="#games" data-i18n="navGames">Games</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="lang-switcher" id="lang-switcher">
+        <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Choose language: English">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2.8 12h18.4M12 2.5a13.5 13.5 0 0 1 0 19M12 2.5a13.5 13.5 0 0 0 0 19"/></svg>
+          <span id="lang-current">English</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" id="lang-menu" role="menu" hidden>
+          <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="en"><span>English</span><span class="check" aria-hidden="true">✓</span></button>
+          <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ko"><span>한국어</span><span class="check" aria-hidden="true">✓</span></button>
+          <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ja"><span>日本語</span><span class="check" aria-hidden="true">✓</span></button>
+          <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="zh"><span>简体中文</span><span class="check" aria-hidden="true">✓</span></button>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
 <main>
   <div class="wrap">
     <div class="hero">
-      <img class="logo" src="images/titoro/logo.webp" width="160" height="160" alt="Titoro Games logo: a smiling miner with a pickaxe, gems and coins">
+      <img class="logo" src="images/titoro/logo.webp" width="144" height="144" alt="Titoro Games logo: a smiling miner with a pickaxe, gems and coins" data-i18n-alt="heroLogoAlt">
       <div>
-      <h1>We dig until we strike fun.</h1>
-      <p>Titoro Games is an indie studio that keeps digging for fun in every genre, from puzzles to defense, action, clickers and roguelikes, and polishes each game until it shines.</p>
+        <h1 data-i18n="heroTitle">We dig until we strike fun.</h1>
+        <p data-i18n="heroDesc">Titoro Games is an indie studio that keeps digging for fun in every genre, from puzzles to defense, action, clickers and roguelikes, and polishes each game until it shines.</p>
       </div>
     </div>
 
     <section id="games">
-      <p class="label">Our games</p>
-      <article class="game">
-        <div class="banner"><img src="images/loopingdots/feature.webp" width="1024" height="500" alt="Looping Dots logo next to a pixel-art hamster"></div>
-        <div class="body">
-          <div>
-            <div class="title-row">
-              <img src="images/loopingdots/icon.webp" width="64" height="64" alt="Looping Dots app icon">
-              <div>
-                <h2>Looping Dots : Color Sort</h2>
-                <p class="genre">Relaxing pixel-art puzzle · Android</p>
-              </div>
-            </div>
-            <div class="desc">
-              <p>Tap groups of same-coloured dots and watch them ride a looping belt around the picture, then pop into place. Dot by dot, a charming pixel picture comes to life.</p>
-              <ul>
-                <li>Hand-made pixel art: animals, food, people, vehicles and more</li>
-                <li>No timers, play at your own pace</li>
-                <li>Collect finished pictures in your own album</li>
-              </ul>
-            </div>
-          </div>
-          <div class="shots">
-            <img src="images/loopingdots/shot1.webp" width="540" height="960" loading="lazy" alt="Gameplay: a penguin picture half filled in">
-            <img src="images/loopingdots/shot2.webp" width="540" height="960" loading="lazy" alt="Gameplay: a hamster picture with dots on the belt">
-            <img src="images/loopingdots/shot3.webp" width="540" height="960" loading="lazy" alt="Gameplay: a donut picture in progress">
-          </div>
-          <div class="actions">
-            <!-- When the store page goes public: remove class "is-soon" and aria-disabled, and change the text to "Get it on Google Play". -->
-            <a class="btn is-soon" href="https://play.google.com/store/apps/details?id=com.titorogames.loopingdots" aria-disabled="true">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.3 2.4c-.2.2-.3.6-.3 1v17.2c0 .4.1.8.3 1l9.4-9.6-9.4-9.6Zm10.6 10.8 2.6 2.7-11.3 6.5 8.7-9.2Zm0-2.4L6.2 1.6l11.3 6.5-2.6 2.7Zm3.9-1.9 3.1 1.8c.9.5.9 1.3 0 1.8l-3.1 1.8-2.8-2.7 2.8-2.7Z"/></svg>
-              Coming soon to Google Play
-            </a>
-            <a class="plain" href="privacy.html">Privacy Policy</a>
-          </div>
-        </div>
-      </article>
+      <p class="label" data-i18n="gamesLabel">Our games</p>
+      <div id="games-root">
+        <noscript>
+          <p class="games-notice">Please enable JavaScript to view the games list.</p>
+        </noscript>
+      </div>
     </section>
 
     <section id="about" class="about">
-      <p class="label">About</p>
-      <p>Titoro Games is an independent studio. We don't tie ourselves to one genre: puzzles, defense, action, clickers, roguelikes, wherever a good idea is buried. What stays the same is how we work: dig deep, keep what's fun, and polish it until it shines.</p>
+      <p class="label" data-i18n="aboutLabel">About</p>
+      <p data-i18n="aboutBody">Titoro Games is an independent studio. We don't tie ourselves to one genre: puzzles, defense, action, clickers, roguelikes, wherever a good idea is buried. What stays the same is how we work: dig deep, keep what's fun, and polish it until it shines.</p>
     </section>
 
     <section id="contact">
-      <p class="label">Contact</p>
-      <p style="margin:0">Questions, feedback or business inquiries: <a href="mailto:titorogames@gmail.com">titorogames@gmail.com</a></p>
+      <p class="label" data-i18n="contactLabel">Contact</p>
+      <p style="margin:0"><span data-i18n="contactPrefix">Questions, feedback or business inquiries:</span> <a href="mailto:titorogames@gmail.com">titorogames@gmail.com</a></p>
     </section>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Titoro Games</span>
+    <span data-i18n="footerCopyright">© 2026 Titoro Games</span>
     <ul>
-      <li><a href="privacy.html">Privacy Policy</a></li>
-      <li><a href="privacy.html#ko">개인정보처리방침</a></li>
+      <li><a id="footer-privacy" href="privacy.html" data-i18n="footerPrivacy">Privacy Policy</a></li>
       <li><a href="mailto:titorogames@gmail.com">titorogames@gmail.com</a></li>
     </ul>
   </div>
 </footer>
 
+<script src="app.js" defer></script>
 </body>
 </html>
