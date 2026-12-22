@@ -2,344 +2,123 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Titoro Games</title>
 <meta name="description" content="Titoro Games is a solo-dev indie game studio that keeps digging for fun across every genre, from puzzles to defense, action, clickers and roguelikes.">
+<link rel="canonical" href="https://titorogames.github.io/">
 <meta property="og:title" content="Titoro Games">
 <meta property="og:description" content="We dig until we strike fun.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://titorogames.github.io/">
-<meta property="og:image" content="https://titorogames.github.io/images/loopingdots/feature.jpg">
+<meta property="og:image" content="https://titorogames.github.io/images/titoro/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#cfaaf8">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-  :root {
-    --bg:#faf8ff; --fg:#2d2a3e; --muted:#5e5975; --accent:#6b4ce6; --accent-ink:#fff;
-    --card:#fff; --line:#e6e1f5; --soft:#f2eefc; --shadow:0 1px 2px rgba(45,42,62,.04), 0 8px 24px rgba(45,42,62,.06);
-    --focus:0 0 0 3px rgba(107,76,230,.38);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg:#17151f; --fg:#ece9f7; --muted:#a8a4c0; --accent:#a48cff; --accent-ink:#17151f;
-      --card:#211e2c; --line:#332f43; --soft:#2a2638; --shadow:none;
-      --focus:0 0 0 3px rgba(164,140,255,.45);
-    }
-  }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior:auto; }
-  }
-  body {
-    margin:0;
-    background:var(--bg);
-    color:var(--fg);
-    font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","Yu Gothic UI","PingFang SC","Microsoft YaHei",sans-serif;
-    -webkit-text-size-adjust:100%;
-  }
-  a { color:var(--accent); }
-  img { display:block; max-width:100%; height:auto; }
-  button { font:inherit; color:inherit; }
-  a:focus-visible, button:focus-visible { outline:none; box-shadow:var(--focus); }
-  .wrap { max-width:880px; margin:0 auto; padding:0 16px; }
-
-  /* Header & Language Switcher */
-  header.top { padding:14px 0; }
-  header.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-  .brand { display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:1.05rem; color:var(--fg); text-decoration:none; letter-spacing:-.01em; white-space:nowrap; min-height:48px; }
-  .brand img { width:36px; height:36px; border-radius:10px; flex:none; }
-  .header-right { display:flex; align-items:center; gap:4px; margin-left:auto; }
-  nav { display:flex; align-items:center; gap:2px; }
-  nav a {
-    color:var(--muted); text-decoration:none; font-size:.94rem;
-    padding:0 10px; min-height:48px; display:inline-flex; align-items:center; border-radius:10px;
-  }
-  nav a:hover { color:var(--fg); background:var(--soft); }
-
-  .lang-switcher { position:relative; }
-  .lang-btn {
-    display:inline-flex; align-items:center; gap:6px;
-    min-height:48px; padding:0 12px;
-    background:var(--card); border:1px solid var(--line); border-radius:12px;
-    color:var(--fg); font-size:.9rem; font-weight:600; cursor:pointer; white-space:nowrap;
-  }
-  .lang-btn:hover { background:var(--soft); }
-  .lang-btn svg { width:18px; height:18px; flex:none; color:var(--muted); }
-  .lang-btn .chevron { width:14px; height:14px; transition:transform .15s ease; }
-  .lang-btn[aria-expanded="true"] .chevron { transform:rotate(180deg); }
-  .lang-menu {
-    position:absolute; right:0; top:calc(100% + 6px); z-index:40;
-    min-width:152px; padding:6px;
-    background:var(--card); border:1px solid var(--line); border-radius:14px;
-    box-shadow:0 10px 28px rgba(20,16,38,.16);
-  }
-  .lang-menu[hidden] { display:none; }
-  .lang-item {
-    width:100%; min-height:48px; padding:0 12px;
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
-    background:none; border:none; border-radius:10px; cursor:pointer;
-    text-align:left; font-size:.94rem; color:var(--fg);
-  }
-  .lang-item:hover { background:var(--soft); }
-  .lang-item.is-active { background:var(--soft); color:var(--accent); font-weight:700; }
-  .lang-item .check { opacity:0; font-size:.95rem; }
-  .lang-item.is-active .check { opacity:1; }
-
-  /* Hero */
-  .hero { padding:24px 0 36px; display:flex; align-items:center; gap:28px; }
-  .hero .logo { width:144px; height:144px; border-radius:32px; flex:none; box-shadow:var(--shadow); }
-  @media (max-width:600px) {
-    .hero { flex-direction:column; align-items:flex-start; gap:16px; padding:16px 0 28px; }
-    .hero .logo { width:96px; height:96px; border-radius:22px; }
-  }
-  .hero h1 { margin:0 0 8px; font-size:clamp(1.75rem,6vw,2.6rem); line-height:1.18; letter-spacing:-.02em; }
-  .hero p { margin:0; color:var(--muted); font-size:1.02rem; max-width:34em; }
-
-  section { padding:0 0 48px; }
-  .label { margin:0 0 14px; color:var(--muted); font-size:.82rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
-  .sublabel { margin:24px 0 12px; color:var(--muted); font-size:.82rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
-
-  /* Carousel */
-  .carousel { position:relative; }
-  .carousel-stage { position:relative; }
-  .carousel-viewport { overflow:hidden; border-radius:20px; }
-  .carousel-track {
-    display:flex;
-    transition:transform .42s cubic-bezier(.22,.61,.36,1);
-    will-change:transform;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .carousel-track { transition:none; }
-  }
-  .slide { flex:0 0 100%; min-width:100%; }
-
-  .featured-card {
-    background:var(--card); border:1px solid var(--line); border-radius:20px;
-    overflow:hidden; box-shadow:var(--shadow);
-  }
-  .slide-media-link { display:block; text-decoration:none; color:inherit; }
-  .slide-banner {
-    aspect-ratio:1024/500;
-    background:var(--soft);
-    position:relative;
-    overflow:hidden;
-  }
-  .slide-banner img { width:100%; height:100%; object-fit:cover; }
-
-  /* Generated Banner Fallback (icon + representative color) */
-  .slide-banner.is-generated {
-    background:
-      radial-gradient(circle at 85% 20%, rgba(255,255,255,.32) 0%, rgba(255,255,255,0) 48%),
-      radial-gradient(circle at 15% 90%, rgba(0,0,0,.16) 0%, rgba(0,0,0,0) 50%),
-      linear-gradient(135deg, var(--panel-color), color-mix(in srgb, var(--panel-color) 68%, #1e1b2e));
-    display:flex; align-items:center; justify-content:center; padding:20px 24px;
-  }
-  .generated-inner {
-    display:flex; align-items:center; gap:20px; max-width:90%;
-  }
-  .slide-banner .generated-icon {
-    width:clamp(72px, 16vw, 120px); height:clamp(72px, 16vw, 120px);
-    object-fit:cover; border-radius:24px; flex:none;
-    box-shadow:0 10px 24px rgba(0,0,0,.22); border:3px solid rgba(255,255,255,.65);
-  }
-  .generated-copy { display:flex; flex-direction:column; gap:4px; color:#fff; text-shadow:0 1px 6px rgba(0,0,0,.28); min-width:0; }
-  .generated-title { font-size:clamp(1.15rem, 3.6vw, 1.85rem); font-weight:800; line-height:1.2; letter-spacing:-.01em; }
-  .generated-sub { font-size:clamp(.86rem, 2.2vw, 1.02rem); opacity:.95; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-
-  .featured-body {
-    padding:16px 18px; display:flex; flex-direction:column; gap:14px;
-  }
-  .featured-meta { display:flex; align-items:center; gap:12px; min-width:0; }
-  .featured-icon { width:52px; height:52px; border-radius:13px; flex:none; border:1px solid var(--line); }
-  .featured-text { min-width:0; }
-  .featured-text h3 { margin:0; font-size:1.12rem; line-height:1.3; }
-  .featured-text p { margin:2px 0 0; color:var(--muted); font-size:.92rem; line-height:1.4; }
-  .featured-cta { display:flex; }
-
-  .btn {
-    display:inline-flex; align-items:center; justify-content:center; gap:9px;
-    min-height:48px; padding:0 18px; border-radius:12px;
-    background:var(--accent); color:var(--accent-ink);
-    font-weight:700; font-size:.95rem; text-decoration:none; white-space:nowrap;
-  }
-  .btn svg { width:19px; height:19px; flex:none; }
-  .btn:hover { filter:brightness(1.06); }
-  .btn.is-soon { background:var(--soft); color:var(--muted); pointer-events:none; cursor:default; }
-  @media (max-width:599px) {
-    .featured-cta .btn { width:100%; }
-  }
-  @media (min-width:600px) {
-    .featured-body { flex-direction:row; align-items:center; justify-content:space-between; padding:18px 22px; }
-  }
-
-  .carousel-arrow {
-    position:absolute; top:28%; transform:translateY(-50%); z-index:5;
-    width:48px; height:48px; border-radius:50%;
-    border:1px solid var(--line); background:rgba(255,255,255,.92); color:#2d2a3e;
-    display:inline-flex; align-items:center; justify-content:center;
-    cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.14);
-  }
-  @media (prefers-color-scheme: dark) {
-    .carousel-arrow { background:rgba(33,30,44,.9); color:#ece9f7; }
-  }
-  .carousel-arrow:hover { filter:brightness(1.04); }
-  .carousel-arrow svg { width:22px; height:22px; }
-  .carousel-prev { left:10px; }
-  .carousel-next { right:10px; }
-  @media (min-width:600px) {
-    .carousel-arrow { top:38%; }
-  }
-
-  .carousel-dots { display:flex; justify-content:center; align-items:center; gap:2px; margin-top:6px; }
-  .dot-btn {
-    width:48px; height:48px; border:none; background:none; padding:0;
-    display:inline-flex; align-items:center; justify-content:center; cursor:pointer; border-radius:50%;
-  }
-  .dot-pip {
-    width:9px; height:9px; border-radius:99px; background:var(--line);
-    transition:width .2s ease, background-color .2s ease;
-  }
-  .dot-btn.is-active .dot-pip { width:24px; background:var(--accent); }
-
-  /* All Games Grid */
-  .games-grid {
-    display:grid;
-    grid-template-columns:repeat(2, minmax(0, 1fr));
-    gap:12px;
-  }
-  @media (min-width:560px) {
-    .games-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; }
-  }
-  @media (min-width:760px) {
-    .games-grid { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
-  }
-
-  .game-tile {
-    display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px;
-    padding:16px 12px 14px; min-height:148px;
-    background:var(--card); border:1px solid var(--line); border-radius:18px;
-    text-decoration:none; color:var(--fg); box-shadow:var(--shadow);
-    transition:transform .16s ease, border-color .16s ease;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .game-tile { transition:none; }
-  }
-  a.game-tile:hover { transform:translateY(-2px); border-color:var(--accent); }
-  .game-tile.is-soon { opacity:.76; cursor:default; pointer-events:none; }
-
-  .tile-icon-wrap { position:relative; width:84px; height:84px; }
-  .tile-icon {
-    width:84px; height:84px; border-radius:20px; object-fit:cover;
-    border:1px solid var(--line); background:var(--soft);
-  }
-  .game-tile.is-soon .tile-icon { filter:grayscale(.25); }
-  .badge-soon {
-    position:absolute; left:50%; bottom:-6px; transform:translateX(-50%);
-    background:var(--fg); color:var(--bg);
-    font-size:.7rem; font-weight:700; line-height:1; letter-spacing:.02em;
-    padding:5px 8px; border-radius:99px; white-space:nowrap;
-    box-shadow:0 2px 6px rgba(0,0,0,.18);
-  }
-  .tile-name {
-    font-size:.93rem; font-weight:700; line-height:1.3;
-    word-break:keep-all; overflow-wrap:anywhere;
-  }
-
-  .games-notice {
-    margin:0; padding:18px 20px; border-radius:16px;
-    background:var(--card); border:1px solid var(--line); color:var(--muted);
-  }
-
-  .about p:not(.label) { margin:0; max-width:40em; }
-
-  footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--muted); font-size:.9rem; }
-  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 24px; }
-  footer ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px 18px; }
-  footer a { color:var(--muted); }
-  footer a:hover { color:var(--fg); }
-
-  @media (max-width:480px) {
-    nav a { padding:0 7px; font-size:.88rem; }
-    .lang-btn { padding:0 10px; font-size:.86rem; }
-  }
-  @media (max-width:390px) {
-    header.top .wrap { gap:6px; }
-    .brand { font-size:.98rem; gap:8px; }
-    .brand img { width:32px; height:32px; }
-    nav a { padding:0 6px; font-size:.84rem; }
-  }
-</style>
+<link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="app.js" defer></script>
 </head>
 <body>
 
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="images/titoro/logo.webp" width="36" height="36" alt="">Titoro Games</a>
-    <div class="header-right">
-      <nav aria-label="Main">
-        <a href="#games" data-i18n="navGames">Games</a>
-        <a href="#about" data-i18n="navAbout">About</a>
-        <a href="#contact" data-i18n="navContact">Contact</a>
-      </nav>
-      <div class="lang-switcher" id="lang-switcher">
-        <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Choose language: English">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2.8 12h18.4M12 2.5a13.5 13.5 0 0 1 0 19M12 2.5a13.5 13.5 0 0 0 0 19"/></svg>
-          <span id="lang-current">English</span>
-          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="lang-menu" id="lang-menu" role="menu" hidden>
-          <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="en"><span>English</span><span class="check" aria-hidden="true">✓</span></button>
-          <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ko"><span>한국어</span><span class="check" aria-hidden="true">✓</span></button>
-          <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ja"><span>日本語</span><span class="check" aria-hidden="true">✓</span></button>
-          <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="zh"><span>简体中文</span><span class="check" aria-hidden="true">✓</span></button>
-        </div>
-      </div>
+  <a class="brand" href="#top" aria-label="Titoro Games"><img src="images/titoro/logo.webp" width="44" height="44" alt=""><span>Titoro Games</span></a>
+  <nav aria-label="Main">
+    <a href="#games" data-i18n="navGames">Games</a>
+    <a href="#about" data-i18n="navAbout">About</a>
+    <a href="#contact" data-i18n="navContact">Contact</a>
+  </nav>
+  <div class="lang-switcher" id="lang-switcher">
+    <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Choose language: English">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M2.8 12h18.4M12 2.5a13.5 13.5 0 0 1 0 19M12 2.5a13.5 13.5 0 0 0 0 19"/></svg>
+      <span id="lang-current">English</span>
+    </button>
+    <div class="lang-menu" id="lang-menu" role="menu" hidden>
+      <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="en"><span>English</span><span class="check" aria-hidden="true">✓</span></button>
+      <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ko"><span>한국어</span><span class="check" aria-hidden="true">✓</span></button>
+      <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="ja"><span>日本語</span><span class="check" aria-hidden="true">✓</span></button>
+      <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="zh"><span>简体中文</span><span class="check" aria-hidden="true">✓</span></button>
     </div>
   </div>
 </header>
 
+<div id="page">
 <main>
-  <div class="wrap">
-    <div class="hero">
-      <img class="logo" src="images/titoro/logo.webp" width="144" height="144" alt="Titoro Games logo: a smiling miner with a pickaxe, gems and coins" data-i18n-alt="heroLogoAlt">
-      <div>
-        <h1 data-i18n="heroTitle">We dig until we strike fun.</h1>
-        <p data-i18n="heroDesc">Titoro Games is a solo-dev indie game studio that keeps digging for fun in every genre, from puzzles to defense, action, clickers and roguelikes, and polishes each game until it shines.</p>
+  <section class="hero" id="top">
+    <div class="sky" aria-hidden="true">
+      <svg class="cloud c1" viewBox="0 0 220 90"><path d="M30 88a28 28 0 0 1 2-56 44 44 0 0 1 82-12 34 34 0 0 1 56 16 26 26 0 0 1 20 52z"/></svg>
+      <svg class="cloud c2" viewBox="0 0 220 90"><path d="M30 88a28 28 0 0 1 2-56 44 44 0 0 1 82-12 34 34 0 0 1 56 16 26 26 0 0 1 20 52z"/></svg>
+      <svg class="cloud c3" viewBox="0 0 220 90"><path d="M30 88a28 28 0 0 1 2-56 44 44 0 0 1 82-12 34 34 0 0 1 56 16 26 26 0 0 1 20 52z"/></svg>
+      <svg class="hills" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path fill="#b58cf0" d="M0 190C160 90 290 80 430 170S720 70 890 130s300-90 550 30v160H0z"/>
+        <path fill="#8f7be6" d="M0 250C180 160 330 190 500 230s290-110 480-40 270 30 460-30v160H0z"/>
+        <path fill="#63bf8c" d="M0 280c220-70 420-50 640-20s470-60 800 0v60H0z"/>
+      </svg>
+    </div>
+    <div class="hero-copy">
+      <h1 data-i18n="heroTitle">We dig until we strike fun.</h1>
+      <p data-i18n="heroDesc">Titoro Games is a solo-dev indie game studio that keeps digging for fun in every genre, from puzzles to defense, action, clickers and roguelikes, and polishes each game until it shines.</p>
+      <div class="hero-row">
+        <a class="btn" href="#games"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4v15M5 13l7 7 7-7"/></svg><span data-i18n="ctaDig">Start digging</span></a>
+        <div class="dock" id="dock"></div>
       </div>
     </div>
+    <img class="hero-logo" src="images/titoro/logo.webp" width="256" height="256" alt="Titoro Games logo: a smiling miner with a pickaxe, gems and coins" data-i18n-alt="heroLogoAlt">
+  </section>
 
-    <section id="games">
-      <p class="label" data-i18n="gamesLabel">Our games</p>
-      <div id="games-root">
-        <noscript>
-          <p class="games-notice">Please enable JavaScript to view the games list.</p>
-        </noscript>
-      </div>
-    </section>
+  <div class="gap" id="surface"><p class="hint" data-i18n="digHint">Click any block to smash it</p></div>
 
-    <section id="about" class="about">
-      <p class="label" data-i18n="aboutLabel">About</p>
-      <p data-i18n="aboutBody">Titoro Games is a solo-dev indie game studio. We don't tie ourselves to one genre: puzzles, defense, action, clickers, roguelikes, wherever a good idea is buried. What stays the same is how we work: dig deep, keep what's fun, and polish it until it shines.</p>
-    </section>
-
-    <section id="contact">
-      <p class="label" data-i18n="contactLabel">Contact</p>
-      <p style="margin:0"><span data-i18n="contactPrefix">Questions, feedback or business inquiries:</span> <a href="mailto:titorogames@gmail.com">titorogames@gmail.com</a></p>
-    </section>
+  <div id="games">
+    <noscript><section class="cave"><p class="notice">Please enable JavaScript to view the games list.</p></section></noscript>
   </div>
+
+  <section class="cave about" id="about">
+    <div class="inner">
+      <h2 data-i18n="aboutTitle">How we dig</h2>
+      <p class="lead" data-i18n="aboutBody">Titoro Games is a solo-dev indie game studio. We don't tie ourselves to one genre: puzzles, defense, action, clickers, roguelikes, wherever a good idea is buried. What stays the same is how we work: dig deep, keep what's fun, and polish it until it shines.</p>
+      <ol class="steps">
+        <li>
+          <svg viewBox="0 0 160 140" aria-hidden="true"><path fill="#8a5a4a" stroke="#2c1240" stroke-width="7" stroke-linejoin="round" d="M22 96 34 44 74 16l48 14 22 46-16 42-52 8z"/><path fill="#a9745f" d="m38 48 37-26 42 12-34 22z"/><path fill="#ff7fb4" stroke="#2c1240" stroke-width="5" stroke-linejoin="round" d="m84 78 18-10 14 12-12 18-18-4z"/></svg>
+          <h3 data-i18n="step1Title">Dig deep</h3><p data-i18n="step1Body">Try the idea, however odd it looks from the surface.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 160 140" aria-hidden="true"><path fill="#ff7fb4" stroke="#2c1240" stroke-width="7" stroke-linejoin="round" d="m30 62 26-38 46-6 34 32-10 44-44 32-40-22z"/><path fill="#ffa9cd" d="m38 62 22-32 38-5-26 40z"/><path fill="#e0558f" d="m72 66 58-14-9 38-39 28z"/><path fill="#8a5a4a" stroke="#2c1240" stroke-width="5" stroke-linejoin="round" d="m34 92 24-6 22 40-20 4-24-14z"/></svg>
+          <h3 data-i18n="step2Title">Keep what's fun</h3><p data-i18n="step2Body">If it isn't fun to play, it goes back in the ground.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 160 140" aria-hidden="true"><path fill="#ff7fb4" stroke="#2c1240" stroke-width="7" stroke-linejoin="round" d="M42 26h76l28 32-66 70-66-70z"/><path fill="#ffc6de" d="M46 31h30L58 56H24z"/><path fill="#ffa9cd" d="M76 31h38l22 25H58z"/><path fill="#e0558f" d="M102 60h34l-54 58z"/><path fill="#fff" d="m134 6 4 12 12 4-12 4-4 12-4-12-12-4 12-4zM22 92l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+          <h3 data-i18n="step3Title">Polish until it shines</h3><p data-i18n="step3Body">Every tap, bounce and sparkle gets another pass.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="gap"></div>
+
+  <section class="cave core" id="contact">
+    <div class="inner">
+      <h2 data-i18n="contactTitle">You reached the bottom. Say hi!</h2>
+      <p class="lead" data-i18n="contactPrefix">Questions, feedback or business inquiries:</p>
+      <a class="btn mail" href="mailto:titorogames@gmail.com">titorogames@gmail.com</a>
+      <p class="found" id="found" hidden></p>
+      <a class="up" href="#top" data-i18n="backToTop">Back to the surface</a>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span data-i18n="footerCopyright">© 2026 Titoro Games</span>
-    <ul>
-      <li><a id="footer-privacy" href="privacy.html" data-i18n="footerPrivacy">Privacy Policy</a></li>
-      <li><a href="mailto:titorogames@gmail.com">titorogames@gmail.com</a></li>
-    </ul>
-  </div>
+  <span data-i18n="footerCopyright">© 2026 Titoro Games</span>
+  <a id="footer-privacy" href="privacy.html" data-i18n="footerPrivacy">Privacy Policy</a>
 </footer>
+</div>
 
-<script src="app.js" defer></script>
+<div class="hud" id="hud" aria-hidden="true" hidden>
+  <span><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M12 4v15M6 13l6 6 6-6"/></svg><b id="hud-depth">0 m</b></span>
+  <span id="hud-gem"><svg viewBox="0 0 24 24"><path fill="#ff7fb4" stroke="#3a1a35" stroke-width="2" stroke-linejoin="round" d="M6 4h12l4 6-10 11L2 10z"/><path fill="#ffc6de" d="M7 5.5h5L9.500 9.500H4.300z"/></svg><b id="hud-gems">0</b></span>
+</div>
 </body>
 </html>

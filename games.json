@@ -18,15 +18,23 @@
     "color": "#7dd8a3",
     "android_url": "https://play.google.com/store/apps/details?id=com.titorogames.loopingdots",
     "ios_url": "",
-    "released": true,
+    "released": false,
     "featured": true,
-    "rank": 1
+    "rank": 1,
+    "theme": "gingham",
+    "cave": "#bff0cf",
+    "logo": "images/loopingdots/logo.webp",
+    "shots": [
+      "images/loopingdots/shot1.webp",
+      "images/loopingdots/shot2.webp",
+      "images/loopingdots/shot3.webp"
+    ]
   },
   {
     "id": "avaava",
     "name": {
       "en": "AkuAku Avatar Maker 2",
-      "ko": "아꾸아꾸 아바타 메이커 2",
+      "ko": "아쿠아쿠 아바타 메이커 2",
       "ja": "アクアク アバターメーカー 2",
       "zh": "阿库阿库头像制作 2"
     },
@@ -41,9 +49,20 @@
     "color": "#6fd2b0",
     "android_url": "https://play.google.com/store/apps/details?id=com.titorogames.avaava",
     "ios_url": "",
-    "released": true,
+    "released": false,
     "featured": true,
-    "rank": 2
+    "rank": 2,
+    "theme": "sparkle",
+    "cave": "#ffc4dc",
+    "logo": {
+      "en": "images/avaava/logo-en.webp",
+      "ko": "images/avaava/logo-ko.webp"
+    },
+    "shots": [
+      "images/avaava/shot1-{lang}.webp",
+      "images/avaava/shot2-{lang}.webp",
+      "images/avaava/shot3-{lang}.webp"
+    ]
   },
   {
     "id": "metaldetectingdog2",
@@ -66,7 +85,11 @@
     "ios_url": "",
     "released": false,
     "featured": false,
-    "rank": 3
+    "rank": 3,
+    "theme": "beach",
+    "cave": "#46c8f5",
+    "logo": "images/metaldetectingdog2/logo.webp",
+    "art": "images/metaldetectingdog2/art.webp"
   },
   {
     "id": "crazybattlesimulator",
@@ -89,6 +112,10 @@
     "ios_url": "",
     "released": false,
     "featured": false,
-    "rank": 4
+    "rank": 4,
+    "theme": "field",
+    "cave": "#8ed65a",
+    "logo": "images/crazybattlesimulator/logo.webp",
+    "art": "images/crazybattlesimulator/art.webp"
   }
 ]

@@ -15,21 +15,13 @@
     zh: '无法加载游戏列表。请通过网页地址打开或稍后重试。',
   };
   const STORAGE_KEY = 'titoro_lang';
-  const AUTO_INTERVAL_MS = 5000;
-  const PAUSE_AFTER_INTERACT_MS = 10000;
 
   const state = {
     lang: 'en',
     i18n: null,
     games: null,
     from: '',
-    slideIndex: 0,
-    featuredGames: [],
-    autoTimer: null,
-    resumeTimer: null,
-    isHovered: false,
-    isFocused: false,
-    reducedMotion: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   };
 
   function safeStorageGet(key) {
@@ -202,282 +194,108 @@
     }
   }
 
-  function clearAutoTimers() {
-    if (state.autoTimer) {
-      clearInterval(state.autoTimer);
-      state.autoTimer = null;
-    }
-    if (state.resumeTimer) {
-      clearTimeout(state.resumeTimer);
-      state.resumeTimer = null;
-    }
-  }
-
-  function startAutoAdvance() {
-    clearAutoTimers();
-    if (state.reducedMotion || state.featuredGames.length < 2) return;
-    if (state.isHovered || state.isFocused) return;
-    state.autoTimer = setInterval(() => {
-      if (!document.hidden && !state.isHovered && !state.isFocused) {
-        goToSlide(state.slideIndex + 1, false);
-      }
-    }, AUTO_INTERVAL_MS);
-  }
-
-  function pauseTemporarily() {
-    clearAutoTimers();
-    if (state.reducedMotion || state.featuredGames.length < 2) return;
-    state.resumeTimer = setTimeout(() => {
-      startAutoAdvance();
-    }, PAUSE_AFTER_INTERACT_MS);
-  }
-
-  function updateCarouselUI() {
-    const track = document.getElementById('carousel-track');
-    if (!track) return;
-    track.style.transform = `translate3d(-${state.slideIndex * 100}%, 0, 0)`;
-
-    const slides = track.querySelectorAll('.slide');
-    slides.forEach((slide, idx) => {
-      const active = idx === state.slideIndex;
-      slide.setAttribute('aria-hidden', active ? 'false' : 'true');
-      slide.querySelectorAll('a, button').forEach((focusable) => {
-        focusable.tabIndex = active ? 0 : -1;
-      });
-    });
-
-    document.querySelectorAll('#carousel-dots .dot-btn').forEach((dot, idx) => {
-      const active = idx === state.slideIndex;
-      dot.classList.toggle('is-active', active);
-      dot.setAttribute('aria-selected', active ? 'true' : 'false');
-    });
-  }
-
-  function goToSlide(index, userTriggered) {
-    const total = state.featuredGames.length;
-    if (total === 0) return;
-    state.slideIndex = ((index % total) + total) % total;
-    updateCarouselUI();
-    if (userTriggered) {
-      pauseTemporarily();
-    }
-  }
-
-  function renderFeaturedSlide(game, idx) {
-    const name = localized(game.name);
-    const tagline = localized(game.tagline);
+  function gameHref(game) {
     const { url, store } = getStoreTarget(game);
-    const canOpen = Boolean(game.released && url);
-    const color = /^#[0-9a-fA-F]{3,8}$/.test(game.color || '') ? game.color : '#7a5cf0';
-    const ctaText = !game.released
-      ? t('comingSoon')
-      : store === 'ios'
-        ? t('ctaAppStore')
-        : store === 'android'
-          ? t('ctaGooglePlay')
-          : t('ctaStore');
-    const ctaIcon = !game.released
-      ? ''
-      : store === 'ios'
-        ? appStoreIconSvg()
-        : store === 'android'
-          ? playStoreIconSvg()
-          : '';
-
-    const mediaHtml = game.banner
-      ? `<div class="slide-banner"><img src="${escapeHtml(game.banner)}" width="1024" height="500" loading="${idx === 0 ? 'eager' : 'lazy'}" alt="${escapeHtml(name)}"></div>`
-      : `<div class="slide-banner is-generated" style="--panel-color:${escapeHtml(color)}">
-          <div class="generated-inner">
-            <img class="generated-icon" src="${escapeHtml(game.icon)}" width="112" height="112" loading="${idx === 0 ? 'eager' : 'lazy'}" alt="${escapeHtml(name)}">
-            <div class="generated-copy">
-              <span class="generated-title">${escapeHtml(name)}</span>
-              ${tagline ? `<span class="generated-sub">${escapeHtml(tagline)}</span>` : ''}
-            </div>
-          </div>
-        </div>`;
-
-    const actionHtml = canOpen
-      ? `<a class="btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${ctaIcon}<span>${escapeHtml(ctaText)}</span></a>`
-      : `<span class="btn is-soon" aria-disabled="true">${escapeHtml(t('comingSoon'))}</span>`;
-
-    return `
-      <article class="slide" role="group" aria-roledescription="slide" aria-label="${escapeHtml(name)}">
-        <div class="featured-card">
-          ${canOpen ? `<a class="slide-media-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(name)}">${mediaHtml}</a>` : mediaHtml}
-          <div class="featured-body">
-            <div class="featured-meta">
-              <img class="featured-icon" src="${escapeHtml(game.icon)}" width="56" height="56" loading="${idx === 0 ? 'eager' : 'lazy'}" alt="${escapeHtml(name)}">
-              <div class="featured-text">
-                <h3>${escapeHtml(name)}</h3>
-                ${tagline ? `<p>${escapeHtml(tagline)}</p>` : ''}
-              </div>
-            </div>
-            <div class="featured-cta">${actionHtml}</div>
-          </div>
-        </div>
-      </article>
-    `;
+    return { url: game.released ? url : '', store };
   }
 
-  function renderGameTile(game) {
+  const assetUrl = (path) => escapeHtml(path.replace('{lang}', state.lang));
+
+  // Little pieces of scenery drawn behind each game, picked by "theme" in games.json.
+  const SCENES = {
+    gingham: () => {
+      const d = 'M-60 640C200 420 330 860 620 700S900 180 1140 330s120 420 420 200';
+      const colors = ['#ff8fb5', '#ffd465', '#b18be8', '#56c9a6'];
+      return `<svg class="scene belt" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="rail" d="${d}"/>${colors.map((c, k) => `<path d="${d}" stroke="${c}" style="--k:${k}"/>`).join('')}</svg>`;
+    },
+    sparkle: () => {
+      const star = 'M0-40 10-10 40 0 10 10 0 40-10 10-40 0-10-10z';
+      const spots = [[120, 170, 1.300], [330, 760, 0.8], [700, 130, 0.9], [1300, 240, 1.500], [1180, 800, 1], [60, 560, 0.7]];
+      return `<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff">${spots.map(([x, y, s]) => `<path d="${star}" transform="translate(${x} ${y}) scale(${s})"/>`).join('')}</g></svg>`;
+    },
+    beach: () => '<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path fill="#1fa3dc" d="M0 470h1440v300H0z"/><path fill="#7fe3f5" d="M0 610c180-40 300 30 480 0s320-40 500 0 300 20 460-10v300H0z"/><path fill="#ffd98a" d="M0 660c200-40 330 30 520 0s300-30 480 0 280 10 440-10v250H0z"/><path fill="#f7c565" d="M0 790c300-50 500 20 800-10s400-40 640 0v120H0z"/></svg>',
+    field: () => '<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path fill="#7cc4ff" d="M0 0h1440v600H0z"/><path fill="#a8dcff" d="M0 330h1440v300H0z"/><path fill="#5fb765" d="M0 520c260-170 460-20 720-60s420-130 720 20v420H0z"/><path fill="#8ed65a" d="M0 640c320-110 560 20 860-30s380-70 580-20v310H0z"/></svg>',
+  };
+
+  function renderGame(game, idx) {
     const name = localized(game.name);
-    const { url } = getStoreTarget(game);
-    const canOpen = Boolean(game.released && url);
+    const { url, store } = gameHref(game);
+    const color = /^#[0-9a-fA-F]{6}$/.test(game.cave || game.color || '') ? game.cave || game.color : '#cdb4f5';
+    const logo = typeof game.logo === 'object' ? localized(game.logo) : game.logo;
+    const scene = SCENES[game.theme] ? SCENES[game.theme]() : '';
 
-    const inner = `
-      <div class="tile-icon-wrap">
-        <img class="tile-icon" src="${escapeHtml(game.icon)}" width="96" height="96" loading="lazy" alt="${escapeHtml(name)}">
-        ${!game.released ? `<span class="badge-soon">${escapeHtml(t('comingSoon'))}</span>` : ''}
+    const cta = url
+      ? `<a class="btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${store === 'ios' ? appStoreIconSvg() : playStoreIconSvg()}<span>${escapeHtml(t(store === 'ios' ? 'ctaAppStore' : 'ctaGooglePlay'))}</span></a>`
+      : `<span class="soon">${escapeHtml(t('comingSoon'))}</span>`;
+
+    let media = `<img class="big-icon" src="${escapeHtml(game.icon)}" width="256" height="256" alt="">`;
+    if (Array.isArray(game.shots) && game.shots.length) {
+      media = `<div class="phones">${game.shots.slice(0, 3).map((s) => `<img src="${assetUrl(s)}" width="540" height="960" loading="lazy" alt="">`).join('')}</div>`;
+    } else if (game.art) {
+      media = `<div class="window"><img src="${assetUrl(game.art)}" width="900" height="1600" loading="lazy" alt=""></div>`;
+    }
+
+    return `<section class="cave game${idx % 2 ? ' flip' : ''}" id="g-${escapeHtml(game.id)}" data-theme="${escapeHtml(game.theme || '')}" style="--cave:${color}">
+      ${scene}
+      <div class="inner">
+        <div class="copy">
+          ${logo ? `<img class="logo" src="${assetUrl(logo)}" width="900" height="460" loading="lazy" alt="">` : ''}
+          <h2>${escapeHtml(name)}</h2>
+          <p>${escapeHtml(localized(game.tagline))}</p>
+          ${cta}
+        </div>
+        ${media}
       </div>
-      <span class="tile-name">${escapeHtml(name)}</span>
-    `;
-
-    if (canOpen) {
-      return `<a class="game-tile" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
-    }
-    return `<div class="game-tile is-soon" aria-disabled="true">${inner}</div>`;
-  }
-
-  function bindCarouselEvents(carouselEl) {
-    const prevBtn = carouselEl.querySelector('.carousel-prev');
-    const nextBtn = carouselEl.querySelector('.carousel-next');
-    const viewport = carouselEl.querySelector('.carousel-viewport');
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => goToSlide(state.slideIndex - 1, true));
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => goToSlide(state.slideIndex + 1, true));
-    }
-
-    carouselEl.querySelectorAll('.dot-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.getAttribute('data-index'));
-        if (!Number.isNaN(idx)) goToSlide(idx, true);
-      });
-    });
-
-    carouselEl.addEventListener('mouseenter', () => {
-      state.isHovered = true;
-      clearAutoTimers();
-    });
-    carouselEl.addEventListener('mouseleave', () => {
-      state.isHovered = false;
-      startAutoAdvance();
-    });
-    carouselEl.addEventListener('focusin', () => {
-      state.isFocused = true;
-      clearAutoTimers();
-    });
-    carouselEl.addEventListener('focusout', (e) => {
-      if (!carouselEl.contains(e.relatedTarget)) {
-        state.isFocused = false;
-        startAutoAdvance();
-      }
-    });
-
-    if (viewport && state.featuredGames.length > 1) {
-      let startX = 0;
-      let startY = 0;
-      let tracking = false;
-
-      viewport.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) return;
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-        tracking = true;
-      }, { passive: true });
-
-      viewport.addEventListener('touchend', (e) => {
-        if (!tracking || !e.changedTouches.length) return;
-        tracking = false;
-        const dx = e.changedTouches[0].clientX - startX;
-        const dy = e.changedTouches[0].clientY - startY;
-        if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
-          goToSlide(state.slideIndex + (dx < 0 ? 1 : -1), true);
-        }
-      }, { passive: true });
-
-      viewport.addEventListener('touchcancel', () => {
-        tracking = false;
-      }, { passive: true });
-    }
+    </section><div class="gap"></div>`;
   }
 
   function renderGames() {
-    clearAutoTimers();
-    const root = document.getElementById('games-root');
-    if (!root) return;
+    const root = document.getElementById('games');
+    const dock = document.getElementById('dock');
+    const notice = (key) => `<section class="cave"><p class="notice" role="status">${escapeHtml(t(key))}</p></section><div class="gap"></div>`;
 
     if (!Array.isArray(state.games)) {
-      root.innerHTML = `<p class="games-notice" role="status">${escapeHtml(t('loadError'))}</p>`;
+      root.innerHTML = notice('loadError');
       return;
     }
-
     const visible = state.games
       .filter((g) => g && g.id && g.id.toLowerCase() !== state.from)
-      .slice()
       .sort((a, b) => (a.rank ?? 9999) - (b.rank ?? 9999));
 
-    if (visible.length === 0) {
-      root.innerHTML = `<p class="games-notice" role="status">${escapeHtml(t('emptyGames'))}</p>`;
-      return;
-    }
+    root.innerHTML = visible.length ? visible.map(renderGame).join('') : notice('emptyGames');
+    dock.setAttribute('role', 'group');
+    dock.setAttribute('aria-label', t('dockLabel'));
+    dock.innerHTML = visible.slice(0, 4).map((g) => `<a href="#g-${escapeHtml(g.id)}" title="${escapeHtml(localized(g.name))}"><img src="${escapeHtml(g.icon)}" width="56" height="56" alt="${escapeHtml(localized(g.name))}"></a>`).join('');
+    updateProgress();
+  }
 
-    const featured = visible.filter((g) => g.featured);
-    state.featuredGames = featured;
-    if (state.slideIndex >= featured.length) state.slideIndex = 0;
+  // Every cave gets --p, 0 when it enters the screen and 1 when it leaves; the CSS turns that into motion.
+  function updateProgress() {
+    if (state.reducedMotion) return;
+    const vh = window.innerHeight;
+    document.querySelectorAll('.cave').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      el.style.setProperty('--p', ((vh - r.top) / (r.height + vh)).toFixed(4));
+    });
+  }
 
-    let carouselHtml = '';
-    if (featured.length > 0) {
-      const multi = featured.length > 1;
-      const dotsHtml = multi
-        ? `<div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="${escapeHtml(t('carouselLabel'))}">
-            ${featured.map((_, idx) => `<button type="button" class="dot-btn${idx === state.slideIndex ? ' is-active' : ''}" data-index="${idx}" role="tab" aria-selected="${idx === state.slideIndex ? 'true' : 'false'}" aria-label="${escapeHtml(t('slideSelect', { n: idx + 1 }))}"><span class="dot-pip" aria-hidden="true"></span></button>`).join('')}
-          </div>`
-        : '';
+  function setupProgress() {
+    let queued = false;
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; updateProgress(); });
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+  }
 
-      const arrowsHtml = multi
-        ? `<button type="button" class="carousel-arrow carousel-prev" aria-label="${escapeHtml(t('prevSlide'))}">
-             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg>
-           </button>
-           <button type="button" class="carousel-arrow carousel-next" aria-label="${escapeHtml(t('nextSlide'))}">
-             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>
-           </button>`
-        : '';
-
-      carouselHtml = `
-        <div class="carousel" id="featured-carousel" role="region" aria-roledescription="carousel" aria-label="${escapeHtml(t('carouselLabel'))}">
-          <div class="carousel-stage">
-            <div class="carousel-viewport">
-              <div class="carousel-track" id="carousel-track">
-                ${featured.map((g, idx) => renderFeaturedSlide(g, idx)).join('')}
-              </div>
-            </div>
-            ${arrowsHtml}
-          </div>
-          ${dotsHtml}
-        </div>
-      `;
-    }
-
-    const gridHtml = `
-      <div class="all-games-block">
-        <p class="sublabel">${escapeHtml(t('allGamesLabel'))}</p>
-        <div class="games-grid">
-          ${visible.map((g) => renderGameTile(g)).join('')}
-        </div>
-      </div>
-    `;
-
-    root.innerHTML = carouselHtml + gridHtml;
-
-    const carouselEl = document.getElementById('featured-carousel');
-    if (carouselEl) {
-      updateCarouselUI();
-      bindCarouselEvents(carouselEl);
-      startAutoAdvance();
-    }
+  function showFound(n) {
+    state.gems = n;
+    const el = document.getElementById('found');
+    el.hidden = !n;
+    el.textContent = t('gemsFound', { n });
   }
 
   function setLanguage(lang, save) {
@@ -486,6 +304,7 @@
     if (save) safeStorageSet(STORAGE_KEY, lang);
     applyStaticI18n();
     renderGames();
+    if (state.gems) showFound(state.gems);
   }
 
   function setupLangDropdown() {
@@ -578,48 +397,31 @@
     state.lang = detectInitialLang();
     state.from = detectFromParam();
     setupLangDropdown();
+    setupProgress();
     applyStaticI18n();
 
-    if (window.matchMedia) {
-      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const onChange = (e) => {
-        state.reducedMotion = e.matches;
-        if (state.reducedMotion) clearAutoTimers();
-        else startAutoAdvance();
-      };
-      if (mq.addEventListener) mq.addEventListener('change', onChange);
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) clearAutoTimers();
-      else startAutoAdvance();
-    });
-
-    const [i18nRes, gamesRes] = await Promise.allSettled([
-      fetch('i18n.json').then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json();
-      }),
-      fetch('games.json').then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json();
-      }),
-    ]);
-
-    if (i18nRes.status === 'fulfilled' && i18nRes.value) {
-      state.i18n = i18nRes.value;
-    }
-    if (gamesRes.status === 'fulfilled' && Array.isArray(gamesRes.value)) {
-      state.games = gamesRes.value;
-    }
+    const load = (file) => fetch(file).then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    }).catch(() => null);
+    [state.i18n, state.games] = await Promise.all([load('i18n.json'), load('games.json')]);
 
     applyStaticI18n();
     renderGames();
+    if (window.location.hash.length > 1) {
+      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      if (target) target.scrollIntoView({ behavior: 'instant' });
+    }
+
+    // The 3D mine is a layer on top: if it cannot start, the page simply stays a normal page.
+    try {
+      const { startDig } = await import('./dig.js');
+      startDig({ reducedMotion: state.reducedMotion, onGems: showFound });
+    } catch (err) {
+      document.documentElement.classList.remove('is3d');
+      console.info('3D mine is off:', err.message);
+    }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  init();
 })();
