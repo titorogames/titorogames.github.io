@@ -14,7 +14,7 @@ ascii_ = ''.join(map(chr, range(32, 127))) + '©·–—’“”…'
 
 
 def text(lang):
-    return ascii_ + ''.join(i18n[lang].values()) + ''.join(g[f].get(lang, '') for g in games for f in ('name', 'tagline'))
+    return ascii_ + ''.join(i18n[lang].values()) + ''.join(g[f].get(lang, '') for g in games for f in ('name', 'tagline', 'genre', 'hook'))
 
 
 for ttf, out, chars in (

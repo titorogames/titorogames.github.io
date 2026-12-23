@@ -182,10 +182,9 @@
       if (value) el.textContent = value;
     });
 
-    document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
-      const key = el.getAttribute('data-i18n-alt');
-      const value = t(key);
-      if (value) el.setAttribute('alt', value);
+    document.querySelectorAll('[data-i18n-label]').forEach((el) => {
+      const value = t(el.getAttribute('data-i18n-label'));
+      if (value) el.setAttribute('aria-label', value);
     });
 
     const privacyLink = document.getElementById('footer-privacy');
@@ -201,101 +200,160 @@
 
   const assetUrl = (path) => escapeHtml(path.replace('{lang}', state.lang));
 
-  // Little pieces of scenery drawn behind each game, picked by "theme" in games.json.
-  const SCENES = {
-    gingham: () => {
-      const d = 'M-60 640C200 420 330 860 620 700S900 180 1140 330s120 420 420 200';
-      const colors = ['#ff8fb5', '#ffd465', '#b18be8', '#56c9a6'];
-      return `<svg class="scene belt" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="rail" d="${d}"/>${colors.map((c, k) => `<path d="${d}" stroke="${c}" style="--k:${k}"/>`).join('')}</svg>`;
-    },
-    sparkle: () => {
-      const star = 'M0-40 10-10 40 0 10 10 0 40-10 10-40 0-10-10z';
-      const spots = [[120, 170, 1.300], [330, 760, 0.8], [700, 130, 0.9], [1300, 240, 1.500], [1180, 800, 1], [60, 560, 0.7]];
-      return `<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff">${spots.map(([x, y, s]) => `<path d="${star}" transform="translate(${x} ${y}) scale(${s})"/>`).join('')}</g></svg>`;
-    },
-    beach: () => '<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path fill="#1fa3dc" d="M0 470h1440v300H0z"/><path fill="#7fe3f5" d="M0 610c180-40 300 30 480 0s320-40 500 0 300 20 460-10v300H0z"/><path fill="#ffd98a" d="M0 660c200-40 330 30 520 0s300-30 480 0 280 10 440-10v250H0z"/><path fill="#f7c565" d="M0 790c300-50 500 20 800-10s400-40 640 0v120H0z"/></svg>',
-    field: () => '<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path fill="#7cc4ff" d="M0 0h1440v600H0z"/><path fill="#a8dcff" d="M0 330h1440v300H0z"/><path fill="#5fb765" d="M0 520c260-170 460-20 720-60s420-130 720 20v420H0z"/><path fill="#8ed65a" d="M0 640c320-110 560 20 860-30s380-70 580-20v310H0z"/></svg>',
+  const range = (n) => [...Array(n).keys()];
+
+  // Short looping clips for the banner, picked by "theme" in games.json. They only move while they are on screen.
+  const CLIPS = {
+    gingham: () => `${range(8).map((k) => `<i class="bead" style="--x:${[3, 14, 22, 6, 72, 83, 90, 78][k]}%;--d:${-k * 0.85}s;--k:${['#ff8fb5', '#ffd465', '#b18be8', '#56b9f6'][k % 4]}"></i>`).join('')}<video src="images/loopingdots/clip.mp4" poster="images/loopingdots/clip.webp" muted loop playsinline preload="metadata"></video>`,
+    sparkle: () => range(3).map((k) => `<i class="look" style="--b:${k * 400 / 11}%;--d:${-k * 1.7}s;--r:${[-4, 2, -2][k]}deg"></i>`).join(''),
+    beach: () => '<img class="pan" src="images/metaldetectingdog2/art.webp" alt=""><i class="ring"></i><i class="ring"></i>',
+    field: () => `<img class="pan" src="images/crazybattlesimulator/art.webp" alt="">${range(7).map((k) => `<i class="unit" style="--n:${k};--u:${(k * 100 / 6).toFixed(2)}%;--d:${-k * 0.8}s"></i>`).join('')}`,
+    forest: () => '<img class="pan" src="images/pawpawrush2/art.webp" alt="">',
+    night: () => '<img class="pan" src="images/bunnybusdefense/art.webp" alt=""><img class="bus" src="images/bunnybusdefense/bus.webp" alt="">',
   };
 
-  function renderGame(game, idx) {
-    const name = localized(game.name);
-    const { url, store } = gameHref(game);
-    const color = /^#[0-9a-fA-F]{6}$/.test(game.cave || game.color || '') ? game.cave || game.color : '#cdb4f5';
-    const logo = typeof game.logo === 'object' ? localized(game.logo) : game.logo;
-    const scene = SCENES[game.theme] ? SCENES[game.theme]() : '';
+  const clip = (game) => `<div class="clip ${escapeHtml(game.theme || '')}" aria-hidden="true">${CLIPS[game.theme] ? CLIPS[game.theme]() : `<img class="plain" src="${escapeHtml(game.icon)}" alt="">`}</div>`;
 
-    const cta = url
-      ? `<a class="btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${store === 'ios' ? appStoreIconSvg() : playStoreIconSvg()}<span>${escapeHtml(t(store === 'ios' ? 'ctaAppStore' : 'ctaGooglePlay'))}</span></a>`
-      : `<span class="soon">${escapeHtml(t('comingSoon'))}</span>`;
+  // A released game goes straight to its store; the others open a small sheet.
+  function gameLink(game, cls, inner) {
+    const { url } = gameHref(game);
+    return url
+      ? `<a class="${cls}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+      : `<button type="button" class="${cls}" data-game="${escapeHtml(game.id)}" aria-haspopup="dialog">${inner}</button>`;
+  }
 
-    let media = `<img class="big-icon" src="${escapeHtml(game.icon)}" width="256" height="256" alt="">`;
-    if (Array.isArray(game.shots) && game.shots.length) {
-      media = `<div class="phones">${game.shots.slice(0, 3).map((s) => `<img src="${assetUrl(s)}" width="540" height="960" loading="lazy" alt="">`).join('')}</div>`;
-    } else if (game.art) {
-      media = `<div class="window"><img src="${assetUrl(game.art)}" width="900" height="1600" loading="lazy" alt=""></div>`;
-    }
+  function visibleGames() {
+    return state.games
+      .filter((g) => g && g.id && g.id.toLowerCase() !== state.from)
+      .sort((a, b) => (a.rank ?? 9999) - (b.rank ?? 9999));
+  }
 
-    return `<section class="cave game${idx % 2 ? ' flip' : ''}" id="g-${escapeHtml(game.id)}" data-theme="${escapeHtml(game.theme || '')}" style="--cave:${color}">
-      ${scene}
-      <div class="inner">
-        <div class="copy">
-          ${logo ? `<img class="logo" src="${assetUrl(logo)}" width="900" height="460" loading="lazy" alt="">` : ''}
-          <h2>${escapeHtml(name)}</h2>
-          <p>${escapeHtml(localized(game.tagline))}</p>
-          ${cta}
-        </div>
-        ${media}
-      </div>
-    </section><div class="gap"></div>`;
+  const onScreen = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => play(target, isIntersecting));
+  }, { threshold: 0.2 }) : null;
+
+  function play(el, on) {
+    const go = on && !state.reducedMotion;
+    el.classList.toggle('play', go);
+    const video = el.querySelector('video');
+    if (!video) return;
+    if (go) video.play().catch(() => {}); // Blocked autoplay just leaves the poster.
+    else video.pause();
+  }
+
+  function watchClips(root) {
+    root.querySelectorAll('.clip').forEach((el) => (onScreen ? onScreen.observe(el) : play(el, true)));
   }
 
   function renderGames() {
-    const root = document.getElementById('games');
-    const dock = document.getElementById('dock');
-    const notice = (key) => `<section class="cave"><p class="notice" role="status">${escapeHtml(t(key))}</p></section><div class="gap"></div>`;
+    const ads = document.getElementById('ads');
+    const track = document.getElementById('track');
+    const grid = document.getElementById('grid');
+    const games = Array.isArray(state.games) ? visibleGames() : [];
+    const left = track.scrollLeft;
 
-    if (!Array.isArray(state.games)) {
-      root.innerHTML = notice('loadError');
+    ads.hidden = !games.length;
+    if (!games.length) {
+      grid.innerHTML = `<p class="notice" role="status">${escapeHtml(t(state.games ? 'emptyGames' : 'loadError'))}</p>`;
       return;
     }
-    const visible = state.games
-      .filter((g) => g && g.id && g.id.toLowerCase() !== state.from)
-      .sort((a, b) => (a.rank ?? 9999) - (b.rank ?? 9999));
 
-    root.innerHTML = visible.length ? visible.map(renderGame).join('') : notice('emptyGames');
-    dock.setAttribute('role', 'group');
-    dock.setAttribute('aria-label', t('dockLabel'));
-    dock.innerHTML = visible.slice(0, 4).map((g) => `<a href="#g-${escapeHtml(g.id)}" title="${escapeHtml(localized(g.name))}"><img src="${escapeHtml(g.icon)}" width="56" height="56" alt="${escapeHtml(localized(g.name))}"></a>`).join('');
-    updateProgress();
+    if (onScreen) onScreen.disconnect();
+    track.innerHTML = games.slice(0, 6).map((g) => gameLink(g, 'ad', `${clip(g)}<span class="cap"><b>${escapeHtml(localized(g.name))}</b><span>${escapeHtml(localized(g.hook) || localized(g.tagline))}</span></span>`)).join('');
+    document.getElementById('dots').innerHTML = games.slice(0, 6).map(() => '<i></i>').join('');
+    grid.innerHTML = games.map((g) => gameLink(g, 'item', `<img src="${escapeHtml(g.icon)}" width="256" height="256" alt=""><b>${escapeHtml(localized(g.name))}</b><span>${escapeHtml(localized(g.genre))}</span>`)).join('');
+    track.scrollTo({ left, behavior: 'instant' });
+    watchClips(track);
+    markDot();
   }
 
-  // Every cave gets --p, 0 when it enters the screen and 1 when it leaves; the CSS turns that into motion.
-  function updateProgress() {
-    if (state.reducedMotion) return;
-    const vh = window.innerHeight;
-    document.querySelectorAll('.cave').forEach((el) => {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) return;
-      el.style.setProperty('--p', ((vh - r.top) / (r.height + vh)).toFixed(4));
+  /* Banner */
+  const cards = () => document.getElementById('track').children;
+
+  function adStep() {
+    const c = cards();
+    return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : 1;
+  }
+
+  function adAtEnd() {
+    const track = document.getElementById('track');
+    return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  }
+
+  const adIndex = () => Math.round(document.getElementById('track').scrollLeft / adStep());
+
+  function goAd(i) {
+    document.getElementById('track').scrollTo({ left: i * adStep(), behavior: state.reducedMotion ? 'instant' : 'smooth' });
+  }
+
+  function markDot() {
+    const current = adAtEnd() ? cards().length - 1 : adIndex();
+    [...document.getElementById('dots').children].forEach((d, i) => d.classList.toggle('on', i === current));
+  }
+
+  function setupAds() {
+    const ads = document.getElementById('ads');
+    const track = document.getElementById('track');
+    // Once someone takes over, the banner stops moving by itself.
+    let held = state.reducedMotion;
+    let hover = false;
+    const hold = () => { held = true; };
+    ['pointerdown', 'wheel', 'focusin'].forEach((type) => ads.addEventListener(type, hold, { passive: true }));
+    ads.addEventListener('pointerenter', () => { hover = true; });
+    ads.addEventListener('pointerleave', () => { hover = false; });
+    track.addEventListener('scroll', markDot, { passive: true });
+    window.addEventListener('resize', markDot);
+    document.getElementById('prev').addEventListener('click', () => goAd(adIndex() > 0 ? adIndex() - 1 : cards().length));
+    document.getElementById('next').addEventListener('click', () => goAd(adAtEnd() ? 0 : adIndex() + 1));
+    window.setInterval(() => {
+      if (held || hover || document.hidden || document.getElementById('sheet').open || ads.getBoundingClientRect().bottom < 80) return;
+      goAd(adAtEnd() ? 0 : adIndex() + 1);
+    }, 4000);
+  }
+
+  /* Game sheet */
+  function renderSheet(game) {
+    const { url, store } = gameHref(game);
+    const shots = Array.isArray(game.shots) ? game.shots : [];
+    const sheet = document.getElementById('sheet');
+    sheet.innerHTML = `<button type="button" class="close" aria-label="${escapeHtml(t('close'))}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></button>
+      ${clip(game)}
+      <div class="sheet-body">
+        <div class="who"><img src="${escapeHtml(game.icon)}" width="72" height="72" alt=""><div><h2 id="sheet-name">${escapeHtml(localized(game.name))}</h2><span>${escapeHtml(localized(game.genre))}</span></div></div>
+        <p>${escapeHtml(localized(game.tagline))}</p>
+        ${shots.length ? `<div class="shots">${shots.map((s) => `<img src="${assetUrl(s)}" width="540" height="960" loading="lazy" alt="">`).join('')}</div>` : ''}
+        ${url ? `<a class="btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${store === 'ios' ? appStoreIconSvg() : playStoreIconSvg()}<span>${escapeHtml(t(store === 'ios' ? 'ctaAppStore' : 'ctaGooglePlay'))}</span></a>` : `<p class="soon">${escapeHtml(t('comingSoon'))}</p>`}
+      </div>`;
+    state.open = game.id;
+    play(sheet.querySelector('.clip'), true);
+  }
+
+  function openSheet(id) {
+    const game = Array.isArray(state.games) && state.games.find((g) => g.id === id);
+    if (!game) return;
+    const sheet = document.getElementById('sheet');
+    renderSheet(game);
+    if (sheet.showModal) { if (!sheet.open) sheet.showModal(); } else sheet.setAttribute('open', '');
+    sheet.scrollTop = 0;
+  }
+
+  function setupSheet() {
+    const sheet = document.getElementById('sheet');
+    const close = () => (sheet.close ? sheet.close() : sheet.removeAttribute('open'));
+    document.querySelector('main').addEventListener('click', (e) => {
+      const el = e.target.closest('[data-game]');
+      if (el) openSheet(el.dataset.game);
     });
+    sheet.addEventListener('click', (e) => {
+      if (e.target === sheet || e.target.closest('.close')) close();
+    });
+    sheet.addEventListener('close', () => { sheet.innerHTML = ''; });
   }
 
-  function setupProgress() {
-    let queued = false;
-    const queue = () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => { queued = false; updateProgress(); });
-    };
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-  }
-
-  function showFound(n) {
-    state.gems = n;
-    const el = document.getElementById('found');
-    el.hidden = !n;
-    el.textContent = t('gemsFound', { n });
+  // #g-<gameid> opens that game, for links from a video or a post.
+  function openFromHash() {
+    const hash = window.location.hash;
+    if (hash.startsWith('#g-')) openSheet(hash.slice(3));
   }
 
   function setLanguage(lang, save) {
@@ -304,7 +362,6 @@
     if (save) safeStorageSet(STORAGE_KEY, lang);
     applyStaticI18n();
     renderGames();
-    if (state.gems) showFound(state.gems);
   }
 
   function setupLangDropdown() {
@@ -397,7 +454,8 @@
     state.lang = detectInitialLang();
     state.from = detectFromParam();
     setupLangDropdown();
-    setupProgress();
+    setupAds();
+    setupSheet();
     applyStaticI18n();
 
     const load = (file) => fetch(file).then((r) => {
@@ -408,19 +466,8 @@
 
     applyStaticI18n();
     renderGames();
-    if (window.location.hash.length > 1) {
-      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-      if (target) target.scrollIntoView({ behavior: 'instant' });
-    }
-
-    // The 3D mine is a layer on top: if it cannot start, the page simply stays a normal page.
-    try {
-      const { startDig } = await import('./dig.js');
-      startDig({ reducedMotion: state.reducedMotion, onGems: showFound });
-    } catch (err) {
-      document.documentElement.classList.remove('is3d');
-      console.info('3D mine is off:', err.message);
-    }
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
   }
 
   init();

@@ -14,7 +14,6 @@
       "zh": "沿着传送带拼出像素画的治愈系益智游戏"
     },
     "icon": "images/loopingdots/icon.webp",
-    "banner": "images/loopingdots/feature.webp",
     "color": "#7dd8a3",
     "android_url": "https://play.google.com/store/apps/details?id=com.titorogames.loopingdots",
     "ios_url": "",
@@ -22,13 +21,23 @@
     "featured": true,
     "rank": 1,
     "theme": "gingham",
-    "cave": "#bff0cf",
-    "logo": "images/loopingdots/logo.webp",
     "shots": [
       "images/loopingdots/shot1.webp",
       "images/loopingdots/shot2.webp",
       "images/loopingdots/shot3.webp"
-    ]
+    ],
+    "genre": {
+      "en": "Puzzle",
+      "ko": "퍼즐",
+      "ja": "パズル",
+      "zh": "益智"
+    },
+    "hook": {
+      "en": "Spin the belt, finish the pixel art!",
+      "ko": "벨트를 돌려 픽셀 아트 완성!",
+      "ja": "ベルトを回してドット絵を完成！",
+      "zh": "转动传送带，拼出像素画！"
+    }
   },
   {
     "id": "avaava",
@@ -45,7 +54,6 @@
       "zh": "自由搭配，打造专属你的可爱虚拟形象"
     },
     "icon": "images/avaava/icon.webp",
-    "banner": "",
     "color": "#6fd2b0",
     "android_url": "https://play.google.com/store/apps/details?id=com.titorogames.avaava",
     "ios_url": "",
@@ -53,16 +61,23 @@
     "featured": true,
     "rank": 2,
     "theme": "sparkle",
-    "cave": "#ffc4dc",
-    "logo": {
-      "en": "images/avaava/logo-en.webp",
-      "ko": "images/avaava/logo-ko.webp"
-    },
     "shots": [
       "images/avaava/shot1-{lang}.webp",
       "images/avaava/shot2-{lang}.webp",
       "images/avaava/shot3-{lang}.webp"
-    ]
+    ],
+    "genre": {
+      "en": "Dress-up",
+      "ko": "꾸미기",
+      "ja": "着せ替え",
+      "zh": "装扮"
+    },
+    "hook": {
+      "en": "A brand-new look, as often as you like!",
+      "ko": "나만의 아바타, 몇 번이고 새로!",
+      "ja": "なんどでも新しい自分に！",
+      "zh": "想换多少次造型都行！"
+    }
   },
   {
     "id": "metaldetectingdog2",
@@ -79,7 +94,6 @@
       "zh": "和小狗一起在海滩探寻埋藏的宝藏"
     },
     "icon": "images/metaldetectingdog2/icon.webp",
-    "banner": "",
     "color": "#1fb6e6",
     "android_url": "https://play.google.com/store/apps/details?id=com.titorogames.metaldetectingdog2",
     "ios_url": "",
@@ -87,9 +101,18 @@
     "featured": false,
     "rank": 3,
     "theme": "beach",
-    "cave": "#46c8f5",
-    "logo": "images/metaldetectingdog2/logo.webp",
-    "art": "images/metaldetectingdog2/art.webp"
+    "genre": {
+      "en": "Adventure",
+      "ko": "탐험",
+      "ja": "探検",
+      "zh": "探险"
+    },
+    "hook": {
+      "en": "Beep beep! Sniff out buried treasure",
+      "ko": "삐빅! 모래 속 보물을 찾아라",
+      "ja": "ピピッ！砂にうもれた宝を探せ",
+      "zh": "哔哔！找出沙子里的宝藏"
+    }
   },
   {
     "id": "crazybattlesimulator",
@@ -106,7 +129,6 @@
       "zh": "排兵布阵，体验爆笑自动战斗的策略益智游戏"
     },
     "icon": "images/crazybattlesimulator/icon.webp",
-    "banner": "",
     "color": "#4e5d3c",
     "android_url": "https://play.google.com/store/apps/details?id=com.titorogames.crazybattlesimulator",
     "ios_url": "",
@@ -114,8 +136,87 @@
     "featured": false,
     "rank": 4,
     "theme": "field",
-    "cave": "#8ed65a",
-    "logo": "images/crazybattlesimulator/logo.webp",
-    "art": "images/crazybattlesimulator/art.webp"
+    "genre": {
+      "en": "Strategy",
+      "ko": "전략",
+      "ja": "ストラテジー",
+      "zh": "策略"
+    },
+    "hook": {
+      "en": "Guards, chefs and nurses, charge!",
+      "ko": "경비원, 요리사, 간호사 출동!",
+      "ja": "警備員もシェフもナースも出動！",
+      "zh": "保安、厨师、护士，出动！"
+    }
+  },
+  {
+    "id": "pawpawrush2",
+    "name": {
+      "en": "PawPaw Rush 2",
+      "ko": "포포러시2",
+      "ja": "ポポラッシュ 2",
+      "zh": "爪爪冲刺 2"
+    },
+    "tagline": {
+      "en": "Gather your animal heroes and take on the slime king",
+      "ko": "동물 영웅들을 모아 슬라임 왕에게 맞서는 모험",
+      "ja": "どうぶつヒーローを集めてスライムの王に挑む冒険",
+      "zh": "集结动物英雄，挑战史莱姆王的冒险"
+    },
+    "icon": "images/pawpawrush2/icon.webp",
+    "color": "#ff86b4",
+    "android_url": "",
+    "ios_url": "",
+    "released": false,
+    "featured": false,
+    "rank": 5,
+    "theme": "forest",
+    "genre": {
+      "en": "Action",
+      "ko": "액션",
+      "ja": "アクション",
+      "zh": "动作"
+    },
+    "hook": {
+      "en": "Run with your animal friends!",
+      "ko": "동물 친구들과 달려라!",
+      "ja": "どうぶつの仲間と走れ！",
+      "zh": "和动物伙伴一起冲！"
+    }
+  },
+  {
+    "id": "bunnybusdefense",
+    "name": {
+      "en": "Bunny Bus Defense",
+      "ko": "버니 버스 디펜스",
+      "ja": "バニーバスディフェンス",
+      "zh": "兔兔巴士防御战"
+    },
+    "tagline": {
+      "en": "Bolt weapons onto a bunny bus and blast through the zombies",
+      "ko": "토끼 버스에 무기를 달고 좀비 떼를 막아 내는 디펜스",
+      "ja": "うさぎバスに武器を積んでゾンビの群れを食い止めるディフェンス",
+      "zh": "给兔子巴士装上武器，挡住僵尸大军的防御游戏"
+    },
+    "icon": "images/bunnybusdefense/icon.webp",
+    "color": "#8b0000",
+    "android_url": "",
+    "ios_url": "",
+    "released": false,
+    "featured": false,
+    "rank": 6,
+    "theme": "night",
+    "genre": {
+      "en": "Defense",
+      "ko": "디펜스",
+      "ja": "ディフェンス",
+      "zh": "防御"
+    },
+    "hook": {
+      "en": "Hold off the zombie horde!",
+      "ko": "몰려오는 좀비를 막아라!",
+      "ja": "押しよせるゾンビを止めろ！",
+      "zh": "挡住涌来的僵尸！"
+    }
   }
 ]
