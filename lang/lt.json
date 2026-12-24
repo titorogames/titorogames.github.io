@@ -1,0 +1,57 @@
+{
+  "navGames": "Žaidimai",
+  "navAbout": "Apie mus",
+  "navContact": "Kontaktai",
+  "langMenuLabel": "Pasirink kalbą",
+  "heroTitle": "Kasame, kol atrandame smagumą.",
+  "heroDesc": "Titoro Games – vieno kūrėjo nepriklausoma žaidimų studija, ieškanti smagumo kiekviename žanre, nuo galvosūkių iki gynybos, veiksmo, spaudymo ir „roguelike“ žaidimų, ir šlifuojanti kiekvieną žaidimą, kol jis suspindi.",
+  "ctaGooglePlay": "Atsisiųsti iš Google Play",
+  "ctaAppStore": "Atsisiųsti iš App Store",
+  "comingSoon": "Netrukus",
+  "loadError": "Nepavyko įkelti žaidimų sąrašo. Pabandyk vėliau.",
+  "contactPrefix": "Klausimai, atsiliepimai ar verslo pasiūlymai:",
+  "featured": "Rekomenduojami žaidimai",
+  "allGames": "Visi žaidimai",
+  "prev": "Ankstesnis",
+  "next": "Kitas",
+  "close": "Uždaryti",
+  "footerPrivacy": "Privatumo politika",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Rūšiuok spalvas",
+      "tagline": "Rūšiuok taškus į pikselių meną! Ramus spalvų rūšiavimo galvosūkis be laikmačio.",
+      "genre": "Galvosūkis",
+      "hook": "Suk juostą ir užbaik pikselių paveikslą!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Derink šukuosenas, aprangą, dvispalves akis ir spalvas savo mielam avatarui!",
+      "genre": "Aprengimas",
+      "hook": "Naujas įvaizdis, kiek tik nori kartų!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Su šuniuku ieškok paplūdimyje užkastų lobių",
+      "genre": "Nuotykiai",
+      "hook": "Pyp pyp! Suuosk užkastą lobį"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Išdėstyk pašėlusius karius ir laimėk juokingas automatines kovas",
+      "genre": "Strategija",
+      "hook": "Sargybiniai, virėjai ir slaugytojos, pirmyn!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Surink gyvūnus didvyrius ir stok prieš gleivių karalių",
+      "genre": "Veiksmas",
+      "hook": "Bėk su draugais gyvūnais!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Sumontuok ginklus ant zuikių autobuso ir prasiveržk pro zombius",
+      "genre": "Gynyba",
+      "hook": "Sulaikyk zombių ordą!"
+    }
+  }
+}

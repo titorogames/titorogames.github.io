@@ -1,0 +1,57 @@
+{
+  "navGames": "Mga laro",
+  "navAbout": "Tungkol",
+  "navContact": "Kontak",
+  "langMenuLabel": "Pumili ng wika",
+  "heroTitle": "Naghuhukay kami hanggang makita ang saya.",
+  "heroDesc": "Ang Titoro Games ay indie game studio ng iisang developer na naghahanap ng saya sa bawat genre, mula puzzle hanggang depensa, aksyon, clicker at roguelike, at pinakikinis ang bawat laro hanggang kumislap.",
+  "ctaGooglePlay": "I-download sa Google Play",
+  "ctaAppStore": "I-download sa App Store",
+  "comingSoon": "Malapit Na",
+  "loadError": "Hindi ma-load ang listahan ng mga laro. Subukan ulit mamaya.",
+  "contactPrefix": "Mga tanong, puna o usaping negosyo:",
+  "featured": "Mga tampok na laro",
+  "allGames": "Lahat ng laro",
+  "prev": "Nakaraan",
+  "next": "Susunod",
+  "close": "Isara",
+  "footerPrivacy": "Patakaran sa Privacy",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Pixel Ayos Kulay",
+      "tagline": "I-tap ang magkakulay na dots para mabuo ang pixel art! Relaxing color sort.",
+      "genre": "Puzzle",
+      "hook": "Paikutin ang belt, buuin ang pixel art!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Pagsamahin ang buhok, damit, odd-eyes at kulay para sa sarili mong cute avatar!",
+      "genre": "Bihisan",
+      "hook": "Bagong itsura kahit ilang beses mo gusto!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Maghanap ng nakabaong yaman sa dalampasigan kasama ang iyong tuta",
+      "genre": "Adventure",
+      "hook": "Bip bip! Amuyin ang nakabaong yaman"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Ipuwesto ang mga kakatwang unit at manalo sa nakakatawang awtomatikong labanan",
+      "genre": "Estratehiya",
+      "hook": "Mga guwardiya, kusinero at nars, sugod!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Tipunin ang mga bayaning hayop at harapin ang hari ng slime",
+      "genre": "Aksyon",
+      "hook": "Tumakbo kasama ang mga kaibigang hayop!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Kabitan ng armas ang bunny bus at sagasain ang mga zombie",
+      "genre": "Depensa",
+      "hook": "Pigilan ang kawan ng zombie!"
+    }
+  }
+}

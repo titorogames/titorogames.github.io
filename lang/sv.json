@@ -1,0 +1,57 @@
+{
+  "navGames": "Spel",
+  "navAbout": "Om oss",
+  "navContact": "Kontakt",
+  "langMenuLabel": "Välj språk",
+  "heroTitle": "Vi gräver tills vi hittar det roliga.",
+  "heroDesc": "Titoro Games är en indiestudio med en enda utvecklare som gräver efter det roliga i alla genrer, från pussel till försvar, action, klickspel och roguelikes, och putsar varje spel tills det glänser.",
+  "ctaGooglePlay": "Hämta på Google Play",
+  "ctaAppStore": "Hämta på App Store",
+  "comingSoon": "Kommer snart",
+  "loadError": "Det gick inte att läsa in spellistan. Försök igen senare.",
+  "contactPrefix": "Frågor, feedback eller affärsförfrågningar:",
+  "featured": "Utvalda spel",
+  "allGames": "Alla spel",
+  "prev": "Föregående",
+  "next": "Nästa",
+  "close": "Stäng",
+  "footerPrivacy": "Integritetspolicy",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Färgsortering",
+      "tagline": "Tryck på prickar i samma färg till pixelkonst! Lugnt färgsorteringspussel.",
+      "genre": "Pussel",
+      "hook": "Snurra bandet och gör klart pixelkonsten!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Mixa frisyrer, outfits, olika ögonfärger & färger för din egen söta avatar!",
+      "genre": "Styling",
+      "hook": "En ny look, så ofta du vill!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Leta efter nedgrävda skatter på stranden med din valp",
+      "genre": "Äventyr",
+      "hook": "Pip pip! Nosa upp den nedgrävda skatten"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Placera galna enheter och vinn dråpliga automatiska strider",
+      "genre": "Strategi",
+      "hook": "Vakter, kockar och sjuksköterskor, anfall!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Samla dina djurhjältar och utmana slemkungen",
+      "genre": "Action",
+      "hook": "Spring med dina djurvänner!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Montera vapen på en kaninbuss och bana väg genom zombierna",
+      "genre": "Försvar",
+      "hook": "Håll zombiehorden borta!"
+    }
+  }
+}

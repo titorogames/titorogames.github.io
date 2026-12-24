@@ -1,0 +1,58 @@
+{
+  "metaTitle": "Titoro Games — ティトロゲームズ",
+  "navGames": "ゲーム",
+  "navAbout": "紹介",
+  "navContact": "お問い合わせ",
+  "langMenuLabel": "言語を選択",
+  "heroTitle": "面白さを掘り当てるまで。",
+  "heroDesc": "Titoro Gamesは、パズル、ディフェンス、アクション、クリッカー、ローグライクまであらゆるジャンルで面白さを掘り続け、輝くまで磨き上げる個人開発インディーゲームスタジオです。",
+  "ctaGooglePlay": "Google Play で入手",
+  "ctaAppStore": "App Store で入手",
+  "comingSoon": "近日公開",
+  "loadError": "ゲーム一覧を読み込めませんでした。Webサーバー経由で開くか、後ほどお試しください。",
+  "contactPrefix": "ご質問・ご意見・ビジネスのお問い合わせ：",
+  "featured": "おすすめゲーム",
+  "allGames": "すべてのゲーム",
+  "prev": "前へ",
+  "next": "次へ",
+  "close": "閉じる",
+  "footerPrivacy": "プライバシーポリシー",
+  "games": {
+    "loopingdots": {
+      "name": "ルーピングドッツ：カラーソート",
+      "tagline": "ベルトでドットを運んでピクセルアートを完成させる癒やしパズル",
+      "genre": "パズル",
+      "hook": "ベルトを回してドット絵を完成！"
+    },
+    "avaava": {
+      "name": "アクアク アバターメーカー 2",
+      "tagline": "自分だけの可愛いアバターを自由に着せ替えよう",
+      "genre": "着せ替え",
+      "hook": "なんどでも新しい自分に！"
+    },
+    "metaldetectingdog2": {
+      "name": "メタルディテクティングドッグ 2",
+      "tagline": "ワンちゃんと一緒に浜辺の隠れたお宝を探し出そう",
+      "genre": "探検",
+      "hook": "ピピッ！砂にうもれた宝を探せ"
+    },
+    "crazybattlesimulator": {
+      "name": "クレイジーバトルシミュレーター",
+      "tagline": "ユニークなジョブを配置してオートバトルで勝利するパズル",
+      "genre": "ストラテジー",
+      "hook": "警備員もシェフもナースも出動！"
+    },
+    "pawpawrush2": {
+      "name": "ポポラッシュ 2",
+      "tagline": "どうぶつヒーローを集めてスライムの王に挑む冒険",
+      "genre": "アクション",
+      "hook": "どうぶつの仲間と走れ！"
+    },
+    "bunnybusdefense": {
+      "name": "バニーバスディフェンス",
+      "tagline": "うさぎバスに武器を積んでゾンビの群れを食い止めるディフェンス",
+      "genre": "ディフェンス",
+      "hook": "押しよせるゾンビを止めろ！"
+    }
+  }
+}

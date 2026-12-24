@@ -1,0 +1,57 @@
+{
+  "navGames": "Jogos",
+  "navAbout": "Sobre",
+  "navContact": "Contato",
+  "langMenuLabel": "Escolher idioma",
+  "heroTitle": "Cavamos até achar a diversão.",
+  "heroDesc": "A Titoro Games é um estúdio indie de uma pessoa só que cava diversão em todos os gêneros, de puzzles a defesa, ação, clickers e roguelikes, e lapida cada jogo até brilhar.",
+  "ctaGooglePlay": "Baixar no Google Play",
+  "ctaAppStore": "Baixar na App Store",
+  "comingSoon": "Em breve",
+  "loadError": "Não foi possível carregar a lista de jogos. Tente de novo mais tarde.",
+  "contactPrefix": "Dúvidas, opiniões ou contato comercial:",
+  "featured": "Jogos em destaque",
+  "allGames": "Todos os jogos",
+  "prev": "Anterior",
+  "next": "Próximo",
+  "close": "Fechar",
+  "footerPrivacy": "Política de privacidade",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Ordenar Cores",
+      "tagline": "Toque e ordene pontos para montar pixel art! Puzzle relaxante sem tempo.",
+      "genre": "Puzzle",
+      "hook": "Gire a esteira e complete a pixel art!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Combine cabelos, roupas, olhos diferentes e cores para criar seu avatar fofo!",
+      "genre": "Moda",
+      "hook": "Um visual novo quantas vezes quiser!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Procure tesouros enterrados na praia com seu cachorrinho",
+      "genre": "Aventura",
+      "hook": "Bip bip! Fareje o tesouro enterrado"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Posicione unidades malucas e vença batalhas automáticas hilárias",
+      "genre": "Estratégia",
+      "hook": "Guardas, chefs e enfermeiros, atacar!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Reúna seus heróis animais e enfrente o rei slime",
+      "genre": "Ação",
+      "hook": "Corra com seus amigos animais!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Instale armas num ônibus coelho e abra caminho entre os zumbis",
+      "genre": "Defesa",
+      "hook": "Segure a horda de zumbis!"
+    }
+  }
+}

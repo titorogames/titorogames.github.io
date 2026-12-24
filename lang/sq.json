@@ -1,0 +1,57 @@
+{
+  "navGames": "Lojëra",
+  "navAbout": "Rreth nesh",
+  "navContact": "Kontakt",
+  "langMenuLabel": "Zgjidh gjuhën",
+  "heroTitle": "Gërmojmë derisa të gjejmë argëtimin.",
+  "heroDesc": "Titoro Games është një studio indie me një zhvillues të vetëm që kërkon argëtimin në çdo zhanër, nga enigmat te mbrojtja, aksioni, klikuesit dhe roguelike, dhe lëmon çdo lojë derisa të shkëlqejë.",
+  "ctaGooglePlay": "Shkarko nga Google Play",
+  "ctaAppStore": "Shkarko nga App Store",
+  "comingSoon": "Së shpejti",
+  "loadError": "Lista e lojërave nuk u ngarkua. Provo përsëri më vonë.",
+  "contactPrefix": "Pyetje, mendime ose kërkesa biznesi:",
+  "featured": "Lojëra të zgjedhura",
+  "allGames": "Të gjitha lojërat",
+  "prev": "E mëparshme",
+  "next": "Tjetra",
+  "close": "Mbyll",
+  "footerPrivacy": "Politika e privatësisë",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Rendit ngjyrat",
+      "tagline": "Prek pikat e ngjashme për art piksel! Lojë relaksuese e renditjes së ngjyrave.",
+      "genre": "Enigmë",
+      "hook": "Rrotullo shiritin dhe përfundo artin piksel!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Kombino flokë, veshje, sy me dy ngjyra e nuanca për avatarin tënd të ëmbël!",
+      "genre": "Veshje",
+      "hook": "Një pamje e re, sa herë të duash!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Kërko thesare të groposura në plazh me këlyshin tënd",
+      "genre": "Aventurë",
+      "hook": "Bip bip! Nuhat thesarin e groposur"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Vendos njësi të çmendura dhe fito beteja automatike plot humor",
+      "genre": "Strategji",
+      "hook": "Roje, kuzhinierë e infermierë, sulm!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Mblidh heronjtë kafshë dhe përballu me mbretin e slajmëve",
+      "genre": "Aksion",
+      "hook": "Vrapo me miqtë e tu kafshë!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Vendos armë në një autobus lepurush dhe çaj mes zombive",
+      "genre": "Mbrojtje",
+      "hook": "Ndale hordhinë e zombive!"
+    }
+  }
+}

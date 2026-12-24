@@ -1,0 +1,57 @@
+{
+  "navGames": "Jocuri",
+  "navAbout": "Despre noi",
+  "navContact": "Contact",
+  "langMenuLabel": "Alege limba",
+  "heroTitle": "Săpăm până dăm de distracție.",
+  "heroDesc": "Titoro Games este un studio indie format dintr-un singur om, care caută distracția în orice gen, de la puzzle-uri la apărare, acțiune, clickere și roguelike-uri, și șlefuiește fiecare joc până strălucește.",
+  "ctaGooglePlay": "Descarcă din Google Play",
+  "ctaAppStore": "Descarcă din App Store",
+  "comingSoon": "În curând",
+  "loadError": "Lista de jocuri nu a putut fi încărcată. Încearcă din nou mai târziu.",
+  "contactPrefix": "Întrebări, păreri sau propuneri de afaceri:",
+  "featured": "Jocuri recomandate",
+  "allGames": "Toate jocurile",
+  "prev": "Înapoi",
+  "next": "Înainte",
+  "close": "Închide",
+  "footerPrivacy": "Politica de confidențialitate",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Sortare culori",
+      "tagline": "Atinge bulinele și completează pixel art! Puzzle relaxant de sortare culori.",
+      "genre": "Puzzle",
+      "hook": "Învârte banda și completează pixel art-ul!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Combină coafuri, ținute, ochi în două culori și nuanțe pentru avatarul tău!",
+      "genre": "Modă",
+      "hook": "Un look nou, de câte ori vrei!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Caută cu cățelul tău comori îngropate pe plajă",
+      "genre": "Aventură",
+      "hook": "Bip bip! Adulmecă comoara îngropată"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Așază unități trăsnite și câștigă bătălii automate amuzante",
+      "genre": "Strategie",
+      "hook": "Paznici, bucătari și asistente, la atac!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Adună-ți eroii animale și înfruntă-l pe regele slime",
+      "genre": "Acțiune",
+      "hook": "Aleargă cu prietenii tăi animale!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Montează arme pe un autobuz-iepuraș și croiește-ți drum printre zombi",
+      "genre": "Apărare",
+      "hook": "Oprește hoarda de zombi!"
+    }
+  }
+}

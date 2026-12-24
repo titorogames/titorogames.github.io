@@ -1,0 +1,57 @@
+{
+  "navGames": "Oyunlar",
+  "navAbout": "Hakkımızda",
+  "navContact": "İletişim",
+  "langMenuLabel": "Dil seç",
+  "heroTitle": "Eğlenceyi bulana kadar kazıyoruz.",
+  "heroDesc": "Titoro Games, bulmacadan savunmaya, aksiyondan tıklama ve roguelike oyunlarına kadar her türde eğlenceyi arayan ve her oyunu parlayana kadar cilalayan tek kişilik bağımsız bir oyun stüdyosudur.",
+  "ctaGooglePlay": "İndir: Google Play",
+  "ctaAppStore": "İndir: App Store",
+  "comingSoon": "Yakında",
+  "loadError": "Oyun listesi yüklenemedi. Lütfen daha sonra tekrar dene.",
+  "contactPrefix": "Sorular, görüşler veya iş teklifleri:",
+  "featured": "Öne çıkan oyunlar",
+  "allGames": "Tüm oyunlar",
+  "prev": "Önceki",
+  "next": "Sonraki",
+  "close": "Kapat",
+  "footerPrivacy": "Gizlilik Politikası",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Renk Sıralama",
+      "tagline": "Noktalara dokun, piksel sanatı tamamla! Süresiz, rahatlatıcı renk sıralama.",
+      "genre": "Bulmaca",
+      "hook": "Bandı döndür, piksel resmi tamamla!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Saç, kıyafet, çift renk göz ve sınırsız renkle kendi sevimli avatarını yap!",
+      "genre": "Giydirme",
+      "hook": "İstediğin kadar yepyeni görünüm!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Yavru köpeğinle kumsalda gömülü hazineleri ara",
+      "genre": "Macera",
+      "hook": "Bip bip! Gömülü hazineyi kokla bul"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Çılgın birlikleri yerleştir, komik otomatik savaşları kazan",
+      "genre": "Strateji",
+      "hook": "Bekçiler, aşçılar, hemşireler, hücum!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Hayvan kahramanlarını topla ve balçık krala meydan oku",
+      "genre": "Aksiyon",
+      "hook": "Hayvan dostlarınla koş!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Tavşan otobüsüne silahlar tak ve zombilerin arasından geç",
+      "genre": "Savunma",
+      "hook": "Zombi sürüsünü durdur!"
+    }
+  }
+}

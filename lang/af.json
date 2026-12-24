@@ -1,0 +1,57 @@
+{
+  "navGames": "Speletjies",
+  "navAbout": "Oor ons",
+  "navContact": "Kontak",
+  "langMenuLabel": "Kies taal",
+  "heroTitle": "Ons grawe tot ons die pret kry.",
+  "heroDesc": "Titoro Games is ’n eenpersoon-indie-ateljee wat in elke genre na pret grawe, van legkaarte tot verdediging, aksie, klikspeletjies en roguelikes, en elke speletjie poets tot dit blink.",
+  "ctaGooglePlay": "Laai af by Google Play",
+  "ctaAppStore": "Laai af by App Store",
+  "comingSoon": "Kom binnekort",
+  "loadError": "Die lys speletjies kon nie laai nie. Probeer later weer.",
+  "contactPrefix": "Vrae, terugvoer of sakenavrae:",
+  "featured": "Uitgesoekte speletjies",
+  "allGames": "Alle speletjies",
+  "prev": "Vorige",
+  "next": "Volgende",
+  "close": "Maak toe",
+  "footerPrivacy": "Privaatheidsbeleid",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Pixel Sorteer",
+      "tagline": "Tik dieselfde kleur kolletjies vir pixelkuns! Ontspannende sorteerlegkaart.",
+      "genre": "Legkaart",
+      "hook": "Draai die band en voltooi die pixelkuns!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Meng haarstyle, uitrustings, tweekleur-oë & kleure vir jou oulike avatar!",
+      "genre": "Aantrek",
+      "hook": "’n Nuwe voorkoms so dikwels as jy wil!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Soek saam met jou hondjie na begrawe skatte op die strand",
+      "genre": "Avontuur",
+      "hook": "Biep biep! Snuffel die begrawe skat uit"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Plaas mal eenhede en wen skreeusnaakse outomatiese gevegte",
+      "genre": "Strategie",
+      "hook": "Wagte, sjefs en verpleegsters, val aan!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Versamel jou dierehelde en pak die slymkoning",
+      "genre": "Aksie",
+      "hook": "Hardloop saam met jou dieremaats!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Sit wapens op ’n hasiebus en breek deur die zombies",
+      "genre": "Verdediging",
+      "hook": "Keer die zombiehorde!"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "navGames": "Game",
+  "navAbout": "Tentang",
+  "navContact": "Kontak",
+  "langMenuLabel": "Pilih bahasa",
+  "heroTitle": "Kami menggali sampai ketemu serunya.",
+  "heroDesc": "Titoro Games adalah studio game indie dengan satu pengembang yang menggali keseruan di semua genre, dari puzzle hingga pertahanan, aksi, clicker, dan roguelike, lalu memoles setiap game sampai berkilau.",
+  "ctaGooglePlay": "Unduh di Google Play",
+  "ctaAppStore": "Unduh di App Store",
+  "comingSoon": "Segera Hadir",
+  "loadError": "Daftar game gagal dimuat. Coba lagi nanti.",
+  "contactPrefix": "Pertanyaan, masukan, atau kerja sama bisnis:",
+  "featured": "Game pilihan",
+  "allGames": "Semua game",
+  "prev": "Sebelumnya",
+  "next": "Berikutnya",
+  "close": "Tutup",
+  "footerPrivacy": "Kebijakan Privasi",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Sortir Piksel",
+      "tagline": "Ketuk titik sewarna untuk merangkai seni piksel! Puzzle sortir warna santai.",
+      "genre": "Puzzle",
+      "hook": "Putar sabuknya, selesaikan seni pikselnya!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Padukan gaya rambut, baju, mata beda warna & warna bebas untuk avatar lucumu!",
+      "genre": "Dandan",
+      "hook": "Tampil baru sesering yang kamu mau!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Berburu harta karun terpendam di pantai bersama anak anjingmu",
+      "genre": "Petualangan",
+      "hook": "Bip bip! Endus harta karun terpendam"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Pasang unit kocak dan menangkan pertarungan otomatis yang lucu",
+      "genre": "Strategi",
+      "hook": "Satpam, koki, dan perawat, serbu!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Kumpulkan pahlawan hewanmu dan hadapi raja slime",
+      "genre": "Aksi",
+      "hook": "Lari bersama teman-teman hewanmu!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Pasang senjata di bus kelinci dan terobos kawanan zombi",
+      "genre": "Pertahanan",
+      "hook": "Tahan gerombolan zombi!"
+    }
+  }
+}

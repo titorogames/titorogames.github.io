@@ -1,0 +1,58 @@
+{
+  "metaTitle": "Titoro Games — 티토로 게임즈",
+  "navGames": "게임",
+  "navAbout": "소개",
+  "navContact": "문의",
+  "langMenuLabel": "언어 선택",
+  "heroTitle": "재미가 터질 때까지 팝니다.",
+  "heroDesc": "티토로 게임즈는 퍼즐, 디펜스, 액션, 클리커, 로그라이크까지 장르를 가리지 않고 재미를 캐내어 빛날 때까지 다듬는 1인 개발 인디 게임 스튜디오입니다.",
+  "ctaGooglePlay": "Google Play에서 받기",
+  "ctaAppStore": "App Store에서 받기",
+  "comingSoon": "출시 예정",
+  "loadError": "게임 목록을 불러오지 못했습니다. 웹 주소로 열거나 잠시 후 다시 시도해 주세요.",
+  "contactPrefix": "문의, 피드백 또는 제휴 제안:",
+  "featured": "추천 게임",
+  "allGames": "전체 게임",
+  "prev": "이전",
+  "next": "다음",
+  "close": "닫기",
+  "footerPrivacy": "개인정보처리방침",
+  "games": {
+    "loopingdots": {
+      "name": "루핑도츠",
+      "tagline": "벨트를 따라 픽셀 아트를 완성하는 힐링 퍼즐",
+      "genre": "퍼즐",
+      "hook": "벨트를 돌려 픽셀 아트 완성!"
+    },
+    "avaava": {
+      "name": "아쿠아쿠 아바타 메이커 2",
+      "tagline": "나만의 귀여운 아바타를 자유롭게 꾸며 보세요",
+      "genre": "꾸미기",
+      "hook": "나만의 아바타, 몇 번이고 새로!"
+    },
+    "metaldetectingdog2": {
+      "name": "메탈 디텍팅 도그 2",
+      "tagline": "강아지와 함께 해변에 숨겨진 보물을 찾아 떠나는 탐험",
+      "genre": "탐험",
+      "hook": "삐빅! 모래 속 보물을 찾아라"
+    },
+    "crazybattlesimulator": {
+      "name": "크레이지 배틀 시뮬레이터",
+      "tagline": "다양한 직업을 배치해 자동 전투로 이기는 유쾌한 퍼즐",
+      "genre": "전략",
+      "hook": "경비원, 요리사, 간호사 출동!"
+    },
+    "pawpawrush2": {
+      "name": "포포러시2",
+      "tagline": "동물 영웅들을 모아 슬라임 왕에게 맞서는 모험",
+      "genre": "액션",
+      "hook": "동물 친구들과 달려라!"
+    },
+    "bunnybusdefense": {
+      "name": "버니 버스 디펜스",
+      "tagline": "토끼 버스에 무기를 달고 좀비 떼를 막아 내는 디펜스",
+      "genre": "디펜스",
+      "hook": "몰려오는 좀비를 막아라!"
+    }
+  }
+}

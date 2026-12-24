@@ -1,0 +1,57 @@
+{
+  "navGames": "Oyunlar",
+  "navAbout": "Haqqımızda",
+  "navContact": "Əlaqə",
+  "langMenuLabel": "Dil seç",
+  "heroTitle": "Əyləncəni tapana qədər qazırıq.",
+  "heroDesc": "Titoro Games tapmacadan müdafiəyə, ekşndən klikker və roqlayk oyunlarına qədər hər janrda əyləncə axtaran və hər oyunu parlayana qədər cilalayan bir nəfərlik müstəqil oyun studiyasıdır.",
+  "ctaGooglePlay": "Yüklə: Google Play",
+  "ctaAppStore": "Yüklə: App Store",
+  "comingSoon": "Tezliklə",
+  "loadError": "Oyun siyahısı yüklənmədi. Sonra yenidən cəhd et.",
+  "contactPrefix": "Suallar, rəylər və ya iş təklifləri:",
+  "featured": "Seçilmiş oyunlar",
+  "allGames": "Bütün oyunlar",
+  "prev": "Əvvəlki",
+  "next": "Növbəti",
+  "close": "Bağla",
+  "footerPrivacy": "Məxfilik siyasəti",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Rəngləri sırala",
+      "tagline": "Eyni rəngli nöqtələrə toxun, piksel sənəti tamamla! Rahat rəng sıralama oyunu.",
+      "genre": "Tapmaca",
+      "hook": "Lenti fırlat, piksel şəkli tamamla!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Saç, geyim, iki rəngli göz və sərbəst rənglərlə öz şirin avatarını yarat!",
+      "genre": "Geyindirmə",
+      "hook": "İstədiyin qədər yeni görünüş!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Balaca itinlə çimərlikdə basdırılmış xəzinə axtar",
+      "genre": "Macəra",
+      "hook": "Bip bip! Basdırılmış xəzinəni tap"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Qəribə döyüşçüləri yerləşdir, gülməli avtomatik döyüşlərdə qalib gəl",
+      "genre": "Strategiya",
+      "hook": "Mühafizəçilər, aşpazlar, tibb bacıları, hücum!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Heyvan qəhrəmanlarını topla və selik kralına meydan oxu",
+      "genre": "Ekşn",
+      "hook": "Heyvan dostlarınla qaç!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Dovşan avtobusuna silah quraşdır və zombiləri yarıb keç",
+      "genre": "Müdafiə",
+      "hook": "Zombi ordusunu dayandır!"
+    }
+  }
+}

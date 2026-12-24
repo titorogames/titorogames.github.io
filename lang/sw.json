@@ -1,0 +1,57 @@
+{
+  "navGames": "Michezo",
+  "navAbout": "Kutuhusu",
+  "navContact": "Mawasiliano",
+  "langMenuLabel": "Chagua lugha",
+  "heroTitle": "Tunachimba hadi tupate raha.",
+  "heroDesc": "Titoro Games ni studio huru ya michezo ya msanidi mmoja inayotafuta raha katika kila aina ya mchezo, kuanzia mafumbo hadi ulinzi, mapigano, kubofya na roguelike, na kung’arisha kila mchezo hadi ung’ae.",
+  "ctaGooglePlay": "Pakua kwenye Google Play",
+  "ctaAppStore": "Pakua kwenye App Store",
+  "comingSoon": "Inakuja Hivi Karibuni",
+  "loadError": "Orodha ya michezo haikupakiwa. Jaribu tena baadaye.",
+  "contactPrefix": "Maswali, maoni au masuala ya biashara:",
+  "featured": "Michezo maalum",
+  "allGames": "Michezo yote",
+  "prev": "Iliyotangulia",
+  "next": "Inayofuata",
+  "close": "Funga",
+  "footerPrivacy": "Sera ya Faragha",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Panga Rangi",
+      "tagline": "Gusa nukta za rangi sawa ukamilishe pixel art! Fumbo tulivu lisilo na muda.",
+      "genre": "Fumbo",
+      "hook": "Zungusha mkanda, kamilisha pixel art!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Changanya nywele, mavazi, macho ya rangi mbili na rangi kwa avatar yako nzuri!",
+      "genre": "Mavazi",
+      "hook": "Mwonekano mpya mara nyingi upendavyo!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Tafuta hazina iliyozikwa ufukweni pamoja na mbwa wako mdogo",
+      "genre": "Matukio",
+      "hook": "Bip bip! Nusa hazina iliyozikwa"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Panga wapiganaji wa ajabu na ushinde mapigano ya kiotomatiki ya kuchekesha",
+      "genre": "Mkakati",
+      "hook": "Walinzi, wapishi na wauguzi, shambulieni!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Kusanya mashujaa wako wanyama na ukabiliane na mfalme wa slime",
+      "genre": "Mapigano",
+      "hook": "Kimbia na marafiki zako wanyama!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Funga silaha kwenye basi la sungura na upenye katikati ya mazombi",
+      "genre": "Ulinzi",
+      "hook": "Zuia kundi la mazombi!"
+    }
+  }
+}

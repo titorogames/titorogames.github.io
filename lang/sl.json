@@ -1,0 +1,57 @@
+{
+  "navGames": "Igre",
+  "navAbout": "O nas",
+  "navContact": "Stik",
+  "langMenuLabel": "Izberi jezik",
+  "heroTitle": "Kopljemo, dokler ne najdemo zabave.",
+  "heroDesc": "Titoro Games je neodvisni studio enega razvijalca, ki išče zabavo v vseh žanrih, od ugank do obrambe, akcije, klikerjev in roguelike iger, ter vsako igro brusi, dokler ne zasije.",
+  "ctaGooglePlay": "Prenesi: Google Play",
+  "ctaAppStore": "Prenesi: App Store",
+  "comingSoon": "Kmalu na voljo",
+  "loadError": "Seznama iger ni bilo mogoče naložiti. Poskusi znova pozneje.",
+  "contactPrefix": "Vprašanja, mnenja ali poslovna povpraševanja:",
+  "featured": "Izbrane igre",
+  "allGames": "Vse igre",
+  "prev": "Prejšnje",
+  "next": "Naslednje",
+  "close": "Zapri",
+  "footerPrivacy": "Pravilnik o zasebnosti",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Razvrščanje barv",
+      "tagline": "Razvrsti pikice v piksel art! Sproščujoča uganka barv brez časovne omejitve.",
+      "genre": "Uganka",
+      "hook": "Zavrti trak in dokončaj piksel art!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Združuj frizure, obleke, dvobarvne oči in odtenke za prikupnega avatarja!",
+      "genre": "Oblačenje",
+      "hook": "Nov videz, kolikorkrat želiš!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Išči zakopane zaklade na plaži s svojim kužkom",
+      "genre": "Pustolovščina",
+      "hook": "Bip bip! Izvohaj zakopani zaklad"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Postavi prismuknjene enote in zmaguj v smešnih samodejnih bitkah",
+      "genre": "Strategija",
+      "hook": "Stražarji, kuharji in sestre, v napad!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Zberi živalske junake in se postavi kralju sluzi",
+      "genre": "Akcija",
+      "hook": "Teci z živalskimi prijatelji!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Namesti orožje na zajčji avtobus in se prebij skozi zombije",
+      "genre": "Obramba",
+      "hook": "Ustavi hordo zombijev!"
+    }
+  }
+}

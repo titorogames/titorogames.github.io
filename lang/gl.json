@@ -1,0 +1,57 @@
+{
+  "navGames": "Xogos",
+  "navAbout": "Sobre nós",
+  "navContact": "Contacto",
+  "langMenuLabel": "Escoller idioma",
+  "heroTitle": "Cavamos ata dar coa diversión.",
+  "heroDesc": "Titoro Games é un estudio indie dunha soa persoa que busca a diversión en todos os xéneros, dos crebacabezas á defensa, a acción, os clickers e os roguelikes, e pule cada xogo ata que brilla.",
+  "ctaGooglePlay": "Descargar en Google Play",
+  "ctaAppStore": "Descargar en App Store",
+  "comingSoon": "En breve",
+  "loadError": "Non se puido cargar a lista de xogos. Téntao máis tarde.",
+  "contactPrefix": "Preguntas, comentarios ou consultas comerciais:",
+  "featured": "Xogos destacados",
+  "allGames": "Todos os xogos",
+  "prev": "Anterior",
+  "next": "Seguinte",
+  "close": "Pechar",
+  "footerPrivacy": "Política de privacidade",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Ordena cores",
+      "tagline": "Toca puntos da mesma cor e crea pixel art! Crebacabezas relaxante sen reloxo.",
+      "genre": "Crebacabezas",
+      "hook": "Xira a cinta e completa o pixel art!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Combina peiteados, roupa, ollos de dúas cores e tons para crear o teu avatar!",
+      "genre": "Moda",
+      "hook": "Un novo look, cantas veces queiras!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Busca tesouros soterrados na praia co teu cadeliño",
+      "genre": "Aventura",
+      "hook": "Bip, bip! Atopa o tesouro soterrado"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Coloca unidades tolas e gaña batallas automáticas divertidísimas",
+      "genre": "Estratexia",
+      "hook": "Gardas, chefs e enfermeiros, ao ataque!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Reúne os teus heroes animais e enfróntate ao rei slime",
+      "genre": "Acción",
+      "hook": "Corre cos teus amigos animais!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Monta armas nun autobús coello e ábrete paso entre os zombis",
+      "genre": "Defensa",
+      "hook": "Frea a horda de zombis!"
+    }
+  }
+}

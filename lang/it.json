@@ -1,0 +1,57 @@
+{
+  "navGames": "Giochi",
+  "navAbout": "Chi siamo",
+  "navContact": "Contatti",
+  "langMenuLabel": "Scegli la lingua",
+  "heroTitle": "Scaviamo finché non troviamo il divertimento.",
+  "heroDesc": "Titoro Games è uno studio indie formato da una sola persona che scava in ogni genere in cerca di divertimento, dai puzzle alla difesa, all’azione, ai clicker e ai roguelike, e lucida ogni gioco finché non brilla.",
+  "ctaGooglePlay": "Scarica da Google Play",
+  "ctaAppStore": "Scarica da App Store",
+  "comingSoon": "In arrivo",
+  "loadError": "Impossibile caricare l’elenco dei giochi. Riprova più tardi.",
+  "contactPrefix": "Domande, commenti o richieste commerciali:",
+  "featured": "Giochi in evidenza",
+  "allGames": "Tutti i giochi",
+  "prev": "Precedente",
+  "next": "Successivo",
+  "close": "Chiudi",
+  "footerPrivacy": "Informativa privacy",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Ordina Colori",
+      "tagline": "Tocca i puntini per creare pixel art! Puzzle di colori rilassante senza timer.",
+      "genre": "Puzzle",
+      "hook": "Gira il nastro e completa la pixel art!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Combina capelli, outfit, occhi bicolore e colori per creare il tuo avatar!",
+      "genre": "Moda",
+      "hook": "Un nuovo look tutte le volte che vuoi!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Cerca tesori sepolti in spiaggia con il tuo cucciolo",
+      "genre": "Avventura",
+      "hook": "Bip bip! Fiuta il tesoro sepolto"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Schiera unità strampalate e vinci esilaranti battaglie automatiche",
+      "genre": "Strategia",
+      "hook": "Guardie, cuochi e infermieri, all’attacco!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Riunisci i tuoi eroi animali e affronta il re degli slime",
+      "genre": "Azione",
+      "hook": "Corri con i tuoi amici animali!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Monta armi su un bus coniglio e fatti strada tra gli zombie",
+      "genre": "Difesa",
+      "hook": "Ferma l’orda di zombie!"
+    }
+  }
+}

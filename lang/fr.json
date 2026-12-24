@@ -1,0 +1,57 @@
+{
+  "navGames": "Jeux",
+  "navAbout": "À propos",
+  "navContact": "Contact",
+  "langMenuLabel": "Choisir la langue",
+  "heroTitle": "On creuse jusqu’à trouver le fun.",
+  "heroDesc": "Titoro Games est un studio de jeux indépendant tenu par une seule personne, qui creuse tous les genres à la recherche du fun, du puzzle à la défense, l’action, le clicker et le roguelike, et polit chaque jeu jusqu’à ce qu’il brille.",
+  "ctaGooglePlay": "Télécharger sur Google Play",
+  "ctaAppStore": "Télécharger dans l’App Store",
+  "comingSoon": "Bientôt",
+  "loadError": "Impossible de charger la liste des jeux. Réessaie un peu plus tard.",
+  "contactPrefix": "Questions, avis ou demandes professionnelles :",
+  "featured": "Jeux à la une",
+  "allGames": "Tous les jeux",
+  "prev": "Précédent",
+  "next": "Suivant",
+  "close": "Fermer",
+  "footerPrivacy": "Politique de confidentialité",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots : Tri Pixel Art",
+      "tagline": "Touchez et triez les points en pixel art ! Puzzle couleur zen sans chrono.",
+      "genre": "Puzzle",
+      "hook": "Fais tourner le tapis, termine le pixel art !"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Coiffures, tenues, yeux vairons et couleurs : crée ton avatar trop mignon !",
+      "genre": "Mode",
+      "hook": "Un nouveau look, autant de fois que tu veux !"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Pars avec ton chiot chercher les trésors enfouis sur la plage",
+      "genre": "Aventure",
+      "hook": "Bip bip ! Déniche le trésor enfoui"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Place des unités loufoques et gagne des combats automatiques hilarants",
+      "genre": "Stratégie",
+      "hook": "Gardes, chefs et infirmiers, à l’attaque !"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Réunis tes héros animaux et affronte le roi des slimes",
+      "genre": "Action",
+      "hook": "Cours avec tes amis les animaux !"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Équipe un bus lapin d’armes et fonce à travers les zombies",
+      "genre": "Défense",
+      "hook": "Repousse la horde de zombies !"
+    }
+  }
+}

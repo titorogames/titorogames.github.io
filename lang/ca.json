@@ -1,0 +1,57 @@
+{
+  "navGames": "Jocs",
+  "navAbout": "Nosaltres",
+  "navContact": "Contacte",
+  "langMenuLabel": "Tria l’idioma",
+  "heroTitle": "Cavem fins a trobar la diversió.",
+  "heroDesc": "Titoro Games és un estudi indie d’una sola persona que busca la diversió en tots els gèneres, dels trencaclosques a la defensa, l’acció, els clickers i els roguelikes, i poleix cada joc fins que brilla.",
+  "ctaGooglePlay": "Baixa’l a Google Play",
+  "ctaAppStore": "Baixa’l a App Store",
+  "comingSoon": "Ben aviat",
+  "loadError": "No s’ha pogut carregar la llista de jocs. Torna-ho a provar més tard.",
+  "contactPrefix": "Preguntes, comentaris o consultes comercials:",
+  "featured": "Jocs destacats",
+  "allGames": "Tots els jocs",
+  "prev": "Anterior",
+  "next": "Següent",
+  "close": "Tanca",
+  "footerPrivacy": "Política de privacitat",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Ordena colors",
+      "tagline": "Toca punts del mateix color per crear pixel art! Puzle relaxant sense temps.",
+      "genre": "Trencaclosques",
+      "hook": "Fes girar la cinta i completa el pixel art!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Combina pentinats, roba, ulls de dos colors i tons per crear el teu avatar bufó!",
+      "genre": "Moda",
+      "hook": "Un nou look, tantes vegades com vulguis!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Busca tresors enterrats a la platja amb el teu cadell",
+      "genre": "Aventura",
+      "hook": "Bip, bip! Ensuma el tresor enterrat"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Col·loca unitats esbojarrades i guanya batalles automàtiques divertidíssimes",
+      "genre": "Estratègia",
+      "hook": "Guàrdies, xefs i infermers, a l’atac!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Reuneix els teus herois animals i planta cara al rei slime",
+      "genre": "Acció",
+      "hook": "Corre amb els teus amics animals!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Munta armes en un autobús conill i obre’t pas entre els zombis",
+      "genre": "Defensa",
+      "hook": "Atura l’horda de zombis!"
+    }
+  }
+}

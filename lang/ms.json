@@ -1,0 +1,57 @@
+{
+  "navGames": "Permainan",
+  "navAbout": "Tentang",
+  "navContact": "Hubungi",
+  "langMenuLabel": "Pilih bahasa",
+  "heroTitle": "Kami menggali sampai jumpa keseronokan.",
+  "heroDesc": "Titoro Games ialah studio permainan indie seorang pembangun yang menggali keseronokan dalam setiap genre, daripada teka-teki hingga pertahanan, aksi, clicker dan roguelike, serta menggilap setiap permainan sampai bersinar.",
+  "ctaGooglePlay": "Muat turun di Google Play",
+  "ctaAppStore": "Muat turun di App Store",
+  "comingSoon": "Akan Tiba",
+  "loadError": "Senarai permainan gagal dimuatkan. Sila cuba lagi nanti.",
+  "contactPrefix": "Soalan, maklum balas atau urusan perniagaan:",
+  "featured": "Permainan pilihan",
+  "allGames": "Semua permainan",
+  "prev": "Sebelumnya",
+  "next": "Seterusnya",
+  "close": "Tutup",
+  "footerPrivacy": "Dasar Privasi",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Susun Piksel",
+      "tagline": "Ketik titik sama warna untuk lengkapkan seni piksel! Teka-teki susun warna.",
+      "genre": "Teka-teki",
+      "hook": "Pusing tali sawat, siapkan seni piksel!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Padankan gaya rambut, baju, mata dua warna & warna bebas untuk avatar comelmu!",
+      "genre": "Gaya",
+      "hook": "Gaya baharu seberapa kerap anda mahu!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Cari harta karun terpendam di pantai bersama anak anjing anda",
+      "genre": "Pengembaraan",
+      "hook": "Bip bip! Hidu harta karun terpendam"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Letakkan unit gila-gila dan menangi pertempuran automatik yang lucu",
+      "genre": "Strategi",
+      "hook": "Pengawal, chef dan jururawat, serang!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Kumpulkan wira haiwan dan tentang raja lendir",
+      "genre": "Aksi",
+      "hook": "Berlari bersama rakan haiwan!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Pasang senjata pada bas arnab dan rempuh kawanan zombi",
+      "genre": "Pertahanan",
+      "hook": "Tahan gerombolan zombi!"
+    }
+  }
+}

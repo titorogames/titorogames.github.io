@@ -1,0 +1,57 @@
+{
+  "navGames": "Oʻyinlar",
+  "navAbout": "Biz haqimizda",
+  "navContact": "Aloqa",
+  "langMenuLabel": "Tilni tanlash",
+  "heroTitle": "Qiziqarlisini topguncha kovlaymiz.",
+  "heroDesc": "Titoro Games — bir kishilik mustaqil oʻyin studiyasi. Biz boshqotirmadan himoya, jangari, kliker va roglayk oʻyinlarigacha har bir janrda zavq izlaymiz va har bir oʻyinni porlaguncha sayqallaymiz.",
+  "ctaGooglePlay": "Yuklab olish: Google Play",
+  "ctaAppStore": "Yuklab olish: App Store",
+  "comingSoon": "Tez orada",
+  "loadError": "Oʻyinlar roʻyxati yuklanmadi. Keyinroq qayta urinib koʻring.",
+  "contactPrefix": "Savollar, fikrlar yoki hamkorlik takliflari:",
+  "featured": "Tanlangan oʻyinlar",
+  "allGames": "Barcha oʻyinlar",
+  "prev": "Oldingi",
+  "next": "Keyingi",
+  "close": "Yopish",
+  "footerPrivacy": "Maxfiylik siyosati",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Ranglarni sarala",
+      "tagline": "Bir xil rangli nuqtalarni bosib piksel rasm yig‘! Taymersiz tinch boshqotirma.",
+      "genre": "Boshqotirma",
+      "hook": "Tasmani aylantir, piksel rasmni tugat!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Soch turmagi, kiyim, ikki xil koʻz rangi va ranglar bilan oʻz yoqimtoy avataringni yarat!",
+      "genre": "Kiyintirish",
+      "hook": "Xohlagancha yangi koʻrinish!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Kuchukchang bilan sohilga koʻmilgan xazinani qidir",
+      "genre": "Sarguzasht",
+      "hook": "Bip-bip! Qumga koʻmilgan xazinani top"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Gʻalati jangchilarni joylashtir va kulgili avtojanglarda gʻalaba qozon",
+      "genre": "Strategiya",
+      "hook": "Qoʻriqchilar, oshpazlar, hamshiralar, olgʻa!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Hayvon qahramonlarni yigʻ va shilliq qiroliga qarshi chiq",
+      "genre": "Jangari",
+      "hook": "Hayvon doʻstlaring bilan yugur!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Quyon avtobusiga qurol oʻrnat va zombilarni yorib oʻt",
+      "genre": "Himoya",
+      "hook": "Zombilar toʻdasini toʻxtat!"
+    }
+  }
+}

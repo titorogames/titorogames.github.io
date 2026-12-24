@@ -1,0 +1,57 @@
+{
+  "navGames": "Játékok",
+  "navAbout": "Rólunk",
+  "navContact": "Kapcsolat",
+  "langMenuLabel": "Nyelv kiválasztása",
+  "heroTitle": "Addig ásunk, míg rá nem lelünk a szórakozásra.",
+  "heroDesc": "A Titoro Games egyszemélyes független játékstúdió, amely minden műfajban a szórakozást keresi, a logikai játékoktól a védelmi, akció-, klikkelős és roguelike játékokig, és mindegyiket addig csiszolja, míg ragyogni nem kezd.",
+  "ctaGooglePlay": "Letöltés: Google Play",
+  "ctaAppStore": "Letöltés: App Store",
+  "comingSoon": "Hamarosan",
+  "loadError": "Nem sikerült betölteni a játékok listáját. Próbáld újra később.",
+  "contactPrefix": "Kérdés, visszajelzés vagy üzleti megkeresés:",
+  "featured": "Kiemelt játékok",
+  "allGames": "Összes játék",
+  "prev": "Előző",
+  "next": "Következő",
+  "close": "Bezárás",
+  "footerPrivacy": "Adatvédelmi irányelvek",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Színrendező",
+      "tagline": "Koppints a pöttyökre pixel artért! Nyugodt színrendező játék időkorlát nélkül.",
+      "genre": "Logikai",
+      "hook": "Pörgesd a szalagot, fejezd be a pixelképet!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Kombinálj frizurákat, ruhákat, felemás szemeket és színeket saját avatárodhoz!",
+      "genre": "Öltöztetős",
+      "hook": "Új külső, ahányszor csak akarod!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Keress elásott kincseket a parton a kiskutyáddal",
+      "genre": "Kaland",
+      "hook": "Bip-bip! Szimatold ki az elásott kincset"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Helyezz el bolondos egységeket, és nyerj vicces automata csatákat",
+      "genre": "Stratégia",
+      "hook": "Őrök, szakácsok, ápolók, rohamra!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Gyűjtsd össze állathőseidet, és szállj szembe a nyálkakirállyal",
+      "genre": "Akció",
+      "hook": "Fuss együtt állatbarátaiddal!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Szerelj fegyvereket a nyuszibuszra, és törj át a zombikon",
+      "genre": "Védelem",
+      "hook": "Tartsd fel a zombihordát!"
+    }
+  }
+}

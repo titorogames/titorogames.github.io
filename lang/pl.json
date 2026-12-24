@@ -1,0 +1,57 @@
+{
+  "navGames": "Gry",
+  "navAbout": "O nas",
+  "navContact": "Kontakt",
+  "langMenuLabel": "Wybierz język",
+  "heroTitle": "Kopiemy, aż dokopiemy się do zabawy.",
+  "heroDesc": "Titoro Games to jednoosobowe studio gier niezależnych, które szuka zabawy w każdym gatunku, od łamigłówek po obronę, akcję, klikery i roguelike’i, i szlifuje każdą grę, aż zabłyśnie.",
+  "ctaGooglePlay": "Pobierz z Google Play",
+  "ctaAppStore": "Pobierz z App Store",
+  "comingSoon": "Już wkrótce",
+  "loadError": "Nie udało się wczytać listy gier. Spróbuj ponownie później.",
+  "contactPrefix": "Pytania, opinie lub propozycje współpracy:",
+  "featured": "Polecane gry",
+  "allGames": "Wszystkie gry",
+  "prev": "Poprzednia",
+  "next": "Następna",
+  "close": "Zamknij",
+  "footerPrivacy": "Polityka prywatności",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Sortuj kolory",
+      "tagline": "Stukaj kropki i układaj pixel art! Relaksująca łamigłówka kolorów bez czasu.",
+      "genre": "Łamigłówka",
+      "hook": "Kręć taśmą i ułóż pixel art!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Łącz fryzury, stroje, dwukolorowe oczy i barwy, by stworzyć uroczego awatara!",
+      "genre": "Stylizacja",
+      "hook": "Nowy wygląd, ile razy chcesz!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Szukaj ze szczeniakiem skarbów zakopanych na plaży",
+      "genre": "Przygoda",
+      "hook": "Bip bip! Wywęsz zakopany skarb"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Rozstaw zwariowane jednostki i wygrywaj przezabawne automatyczne bitwy",
+      "genre": "Strategia",
+      "hook": "Strażnicy, kucharze i pielęgniarki, do ataku!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Zbierz zwierzęcych bohaterów i zmierz się z królem slime’ów",
+      "genre": "Akcja",
+      "hook": "Biegnij ze zwierzęcymi przyjaciółmi!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Uzbrój króliczy autobus i przebij się przez zombie",
+      "genre": "Obrona",
+      "hook": "Powstrzymaj hordę zombie!"
+    }
+  }
+}

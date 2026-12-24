@@ -1,0 +1,57 @@
+{
+  "navGames": "Hry",
+  "navAbout": "O nás",
+  "navContact": "Kontakt",
+  "langMenuLabel": "Vybrat jazyk",
+  "heroTitle": "Kopeme, dokud nenarazíme na zábavu.",
+  "heroDesc": "Titoro Games je nezávislé herní studio jednoho vývojáře, které hledá zábavu v každém žánru, od logických her přes obranu, akci a klikačky až po roguelike, a každou hru leští, dokud nezáří.",
+  "ctaGooglePlay": "Stáhnout z Google Play",
+  "ctaAppStore": "Stáhnout z App Store",
+  "comingSoon": "Již brzy",
+  "loadError": "Seznam her se nepodařilo načíst. Zkus to prosím později.",
+  "contactPrefix": "Dotazy, názory nebo obchodní nabídky:",
+  "featured": "Doporučené hry",
+  "allGames": "Všechny hry",
+  "prev": "Předchozí",
+  "next": "Další",
+  "close": "Zavřít",
+  "footerPrivacy": "Zásady ochrany soukromí",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Třídění barev",
+      "tagline": "Klepnutím seřaď tečky do pixel artu! Klidná hra na třídění barev bez časovače.",
+      "genre": "Logická",
+      "hook": "Roztoč pás a dokonči pixel art!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Kombinuj účesy, outfity, různobarevné oči a barvy pro svého roztomilého avatara!",
+      "genre": "Oblékání",
+      "hook": "Nový vzhled, kolikrát budeš chtít!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Hledej se štěňátkem poklady zakopané na pláži",
+      "genre": "Dobrodružná",
+      "hook": "Píp píp! Vyčmuchej zakopaný poklad"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Rozestav potrhlé jednotky a vyhrávej k popukání vtipné automatické bitvy",
+      "genre": "Strategie",
+      "hook": "Strážní, kuchaři a sestry, do útoku!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Shromáždi zvířecí hrdiny a postav se králi slizů",
+      "genre": "Akční",
+      "hook": "Běž se svými zvířecími kamarády!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Namontuj zbraně na králičí autobus a proraz si cestu mezi zombíky",
+      "genre": "Obrana",
+      "hook": "Zadrž hordu zombíků!"
+    }
+  }
+}

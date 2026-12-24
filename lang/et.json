@@ -1,0 +1,57 @@
+{
+  "navGames": "Mängud",
+  "navAbout": "Meist",
+  "navContact": "Kontakt",
+  "langMenuLabel": "Vali keel",
+  "heroTitle": "Kaevame, kuni leiame lõbu.",
+  "heroDesc": "Titoro Games on ühe arendaja indie-mängustuudio, mis kaevab lõbu välja igast žanrist, mõistatustest kaitse-, märuli-, klõpsu- ja roguelike-mängudeni, ning lihvib iga mängu, kuni see särab.",
+  "ctaGooglePlay": "Laadi alla: Google Play",
+  "ctaAppStore": "Laadi alla: App Store",
+  "comingSoon": "Varsti saadaval",
+  "loadError": "Mängude loendit ei saanud laadida. Proovi hiljem uuesti.",
+  "contactPrefix": "Küsimused, tagasiside või äripakkumised:",
+  "featured": "Esiletõstetud mängud",
+  "allGames": "Kõik mängud",
+  "prev": "Eelmine",
+  "next": "Järgmine",
+  "close": "Sulge",
+  "footerPrivacy": "Privaatsuspoliitika",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Värvisortimine",
+      "tagline": "Sordi täpid pikslikunstiks! Lõõgastav taimerita värvide sortimise mõistatus.",
+      "genre": "Mõistatus",
+      "hook": "Keeruta linti ja lõpeta pikslikunst!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Kombineeri soenguid, riideid, eri värvi silmi ja toone oma armsa avatari jaoks!",
+      "genre": "Riietamine",
+      "hook": "Uus välimus nii tihti, kui soovid!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Otsi koos kutsikaga randa maetud aardeid",
+      "genre": "Seiklus",
+      "hook": "Piip-piip! Nuusi välja maetud aare"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Paiguta pööraseid üksusi ja võida lõbusaid automaatlahinguid",
+      "genre": "Strateegia",
+      "hook": "Valvurid, kokad ja õed, rünnakule!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Kogu kokku loomakangelased ja astu vastu limakuningale",
+      "genre": "Märul",
+      "hook": "Jookse koos loomasõpradega!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Kinnita jänesebussile relvad ja murra zombidest läbi",
+      "genre": "Kaitse",
+      "hook": "Peata zombihord!"
+    }
+  }
+}

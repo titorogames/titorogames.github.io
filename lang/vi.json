@@ -1,0 +1,57 @@
+{
+  "navGames": "Trò chơi",
+  "navAbout": "Giới thiệu",
+  "navContact": "Liên hệ",
+  "langMenuLabel": "Chọn ngôn ngữ",
+  "heroTitle": "Đào đến khi nào vui mới thôi.",
+  "heroDesc": "Titoro Games là studio game indie một người, luôn đào tìm niềm vui ở mọi thể loại, từ giải đố đến phòng thủ, hành động, clicker và roguelike, rồi mài giũa từng game cho đến khi tỏa sáng.",
+  "ctaGooglePlay": "Tải trên Google Play",
+  "ctaAppStore": "Tải trên App Store",
+  "comingSoon": "Sắp ra mắt",
+  "loadError": "Không tải được danh sách game. Vui lòng thử lại sau.",
+  "contactPrefix": "Câu hỏi, góp ý hoặc hợp tác kinh doanh:",
+  "featured": "Game nổi bật",
+  "allGames": "Tất cả game",
+  "prev": "Trước",
+  "next": "Sau",
+  "close": "Đóng",
+  "footerPrivacy": "Chính sách riêng tư",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Xếp màu Pixel",
+      "tagline": "Chạm chấm cùng màu để tạo tranh pixel! Game xếp màu thư giãn, không đếm giờ.",
+      "genre": "Giải đố",
+      "hook": "Xoay băng chuyền, hoàn thành tranh pixel!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Phối kiểu tóc, trang phục, mắt hai màu & bảng màu tự do để tạo avatar cực xinh!",
+      "genre": "Thời trang",
+      "hook": "Đổi phong cách mới bao nhiêu lần tùy thích!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Cùng cún con săn kho báu chôn trên bãi biển",
+      "genre": "Phiêu lưu",
+      "hook": "Bíp bíp! Đánh hơi kho báu dưới cát"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Xếp các đơn vị kỳ quặc và thắng những trận tự động cười ra nước mắt",
+      "genre": "Chiến thuật",
+      "hook": "Bảo vệ, đầu bếp, y tá, xung phong!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Tập hợp các anh hùng động vật và đối đầu vua slime",
+      "genre": "Hành động",
+      "hook": "Chạy cùng những người bạn động vật!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Gắn vũ khí lên xe buýt thỏ và phá vòng vây zombie",
+      "genre": "Phòng thủ",
+      "hook": "Chặn đứng bầy zombie!"
+    }
+  }
+}

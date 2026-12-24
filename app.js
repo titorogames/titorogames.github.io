@@ -1,24 +1,77 @@
 (() => {
   'use strict';
 
-  const SUPPORTED_LANGS = ['en', 'ko', 'ja', 'zh'];
-  const LANG_NAMES = {
-    en: 'English',
-    ko: '한국어',
-    ja: '日本語',
-    zh: '简体中文',
-  };
-  const FALLBACK_LOAD_ERROR = {
-    en: 'Could not load the games list. Please refresh or open this page via a web server.',
-    ko: '게임 목록을 불러오지 못했습니다. 웹 주소로 열거나 잠시 후 다시 시도해 주세요.',
-    ja: 'ゲーム一覧を読み込めませんでした。Webサーバー経由で開くか、後ほどお試しください。',
-    zh: '无法加载游戏列表。请通过网页地址打开或稍后重试。',
-  };
+  // Same languages and order as our games. The texts of each one are in lang/<code>.json.
+  const LANGS = new Map([
+    ['en', 'English'],
+    ['ko', '한국어'],
+    ['ja', '日本語'],
+    ['zh', '简体中文'],
+    ['zh-Hant', '繁體中文'],
+    ['fr', 'Français'],
+    ['ru', 'Русский'],
+    ['pt', 'Português'],
+    ['de', 'Deutsch'],
+    ['es', 'Español'],
+    ['it', 'Italiano'],
+    ['pl', 'Polski'],
+    ['nl', 'Nederlands'],
+    ['cs', 'Čeština'],
+    ['ro', 'Română'],
+    ['hu', 'Magyar'],
+    ['uk', 'Українська'],
+    ['sv', 'Svenska'],
+    ['da', 'Dansk'],
+    ['nb', 'Norsk'],
+    ['fi', 'Suomi'],
+    ['sk', 'Slovenčina'],
+    ['hr', 'Hrvatski'],
+    ['sr', 'Српски'],
+    ['sl', 'Slovenščina'],
+    ['bg', 'Български'],
+    ['el', 'Ελληνικά'],
+    ['et', 'Eesti'],
+    ['lv', 'Latviešu'],
+    ['lt', 'Lietuvių'],
+    ['sq', 'Shqip'],
+    ['mk', 'Македонски'],
+    ['be', 'Беларуская'],
+    ['bs', 'Bosanski'],
+    ['ca', 'Català'],
+    ['is', 'Íslenska'],
+    ['eu', 'Euskara'],
+    ['gl', 'Galego'],
+    ['th', 'ไทย'],
+    ['id', 'Bahasa Indonesia'],
+    ['vi', 'Tiếng Việt'],
+    ['tr', 'Türkçe'],
+    ['hi', 'हिंदी'],
+    ['ms', 'Bahasa Melayu'],
+    ['fil', 'Filipino'],
+    ['kk', 'Қазақ тілі'],
+    ['az', 'Azərbaycanca'],
+    ['uz', 'Oʻzbekcha'],
+    ['mn', 'Монгол'],
+    ['mr', 'मराठी'],
+    ['ne', 'नेपाली'],
+    ['he', 'עברית'],
+    ['ur', 'اردو'],
+    ['bn', 'বাংলা'],
+    ['ta', 'தமிழ்'],
+    ['te', 'తెలుగు'],
+    ['gu', 'ગુજરાતી'],
+    ['ar', 'العربية'],
+    ['sw', 'Kiswahili'],
+    ['af', 'Afrikaans'],
+  ]);
+  const RTL = ['ar', 'he', 'ur'];
+  const LOAD_ERROR = 'Could not load the games. Please try again later.';
   const STORAGE_KEY = 'titoro_lang';
 
   const state = {
     lang: 'en',
-    i18n: null,
+    text: null,
+    fallback: null,
     games: null,
     from: '',
     reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -42,25 +95,19 @@
 
   function normalizeLang(code) {
     if (!code || typeof code !== 'string') return null;
-    const lower = code.trim().toLowerCase();
-    if (lower === 'en' || lower.startsWith('en-')) return 'en';
-    if (lower === 'ko' || lower.startsWith('ko-')) return 'ko';
-    if (lower === 'ja' || lower.startsWith('ja-')) return 'ja';
-    if (lower === 'zh' || lower.startsWith('zh-')) return 'zh';
-    return null;
+    const parts = code.trim().toLowerCase().split(/[-_]/);
+    if (parts[0] === 'zh') {
+      if (parts.includes('hans')) return 'zh';
+      return ['hant', 'tw', 'hk', 'mo'].some((p) => parts.includes(p)) ? 'zh-Hant' : 'zh';
+    }
+    const lang = { no: 'nb', nn: 'nb', tl: 'fil', in: 'id', iw: 'he' }[parts[0]] || parts[0];
+    return LANGS.has(lang) ? lang : null;
   }
 
   function detectInitialLang() {
-    const params = new URLSearchParams(window.location.search);
-    const paramLang = (params.get('lang') || '').trim().toLowerCase();
-    if (SUPPORTED_LANGS.includes(paramLang)) {
-      return paramLang;
-    }
-
-    const saved = safeStorageGet(STORAGE_KEY);
-    if (saved && SUPPORTED_LANGS.includes(saved)) {
-      return saved;
-    }
+    const chosen = normalizeLang(new URLSearchParams(window.location.search).get('lang'))
+      || normalizeLang(safeStorageGet(STORAGE_KEY));
+    if (chosen) return chosen;
 
     const browserLangs = Array.isArray(navigator.languages) && navigator.languages.length
       ? navigator.languages
@@ -117,24 +164,10 @@
     return { url, store };
   }
 
-  function t(key, vars) {
-    const dict = (state.i18n && (state.i18n[state.lang] || state.i18n.en)) || null;
-    let text = dict && dict[key] ? dict[key] : '';
-    if (!text && key === 'loadError') {
-      text = FALLBACK_LOAD_ERROR[state.lang] || FALLBACK_LOAD_ERROR.en;
-    }
-    if (vars) {
-      for (const [k, v] of Object.entries(vars)) {
-        text = text.replace(`{${k}}`, String(v));
-      }
-    }
-    return text;
-  }
+  const t = (key) => state.text?.[key] || state.fallback?.[key] || '';
 
-  function localized(field) {
-    if (!field || typeof field !== 'object') return '';
-    return field[state.lang] || field.en || Object.values(field)[0] || '';
-  }
+  // A game's name, tagline, genre or hook; English when a language does not have it yet.
+  const gameText = (game, field) => state.text?.games?.[game.id]?.[field] || state.fallback?.games?.[game.id]?.[field] || '';
 
   function escapeHtml(str) {
     return String(str)
@@ -156,7 +189,7 @@
   function applyStaticI18n() {
     const langBtn = document.getElementById('lang-btn');
     const langCurrent = document.getElementById('lang-current');
-    if (langCurrent) langCurrent.textContent = LANG_NAMES[state.lang] || 'English';
+    if (langCurrent) langCurrent.textContent = LANGS.get(state.lang);
 
     document.querySelectorAll('#lang-menu [data-lang]').forEach((item) => {
       const active = item.getAttribute('data-lang') === state.lang;
@@ -164,17 +197,15 @@
       item.classList.toggle('is-active', active);
     });
 
-    if (!state.i18n) {
-      document.documentElement.lang = state.lang === 'zh' ? 'zh-Hans' : state.lang;
-      return;
-    }
+    document.documentElement.lang = state.lang === 'zh' ? 'zh-Hans' : state.lang;
+    document.documentElement.dir = RTL.includes(state.lang) ? 'rtl' : 'ltr';
+    if (!state.text) return;
 
-    document.documentElement.lang = t('htmlLang') || state.lang;
     document.title = t('metaTitle') || 'Titoro Games';
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', t('metaDesc'));
+    if (metaDesc) metaDesc.setAttribute('content', t('heroDesc'));
 
-    if (langBtn) langBtn.setAttribute('aria-label', `${t('langMenuLabel')}: ${LANG_NAMES[state.lang]}`);
+    if (langBtn) langBtn.setAttribute('aria-label', `${t('langMenuLabel')}: ${LANGS.get(state.lang)}`);
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
@@ -198,7 +229,7 @@
     return { url: game.released ? url : '', store };
   }
 
-  const assetUrl = (path) => escapeHtml(path.replace('{lang}', state.lang));
+  const assetUrl = (path, lang) => escapeHtml(path.replace('{lang}', lang));
 
   const range = (n) => [...Array(n).keys()];
 
@@ -250,19 +281,19 @@
     const track = document.getElementById('track');
     const grid = document.getElementById('grid');
     const games = Array.isArray(state.games) ? visibleGames() : [];
-    const left = track.scrollLeft;
+    const index = track.children.length ? adIndex() : 0;
 
     ads.hidden = !games.length;
     if (!games.length) {
-      grid.innerHTML = `<p class="notice" role="status">${escapeHtml(t(state.games ? 'emptyGames' : 'loadError'))}</p>`;
+      grid.innerHTML = `<p class="notice" role="status">${escapeHtml(t('loadError') || LOAD_ERROR)}</p>`;
       return;
     }
 
     if (onScreen) onScreen.disconnect();
-    track.innerHTML = games.slice(0, 6).map((g) => gameLink(g, 'ad', `${clip(g)}<span class="cap"><b>${escapeHtml(localized(g.name))}</b><span>${escapeHtml(localized(g.hook) || localized(g.tagline))}</span></span>`)).join('');
+    track.innerHTML = games.slice(0, 6).map((g) => gameLink(g, 'ad', `${clip(g)}<span class="cap"><b>${escapeHtml(gameText(g, 'name'))}</b><span>${escapeHtml(gameText(g, 'hook') || gameText(g, 'tagline'))}</span></span>`)).join('');
     document.getElementById('dots').innerHTML = games.slice(0, 6).map(() => '<i></i>').join('');
-    grid.innerHTML = games.map((g) => gameLink(g, 'item', `<img src="${escapeHtml(g.icon)}" width="256" height="256" alt=""><b>${escapeHtml(localized(g.name))}</b><span>${escapeHtml(localized(g.genre))}</span>`)).join('');
-    track.scrollTo({ left, behavior: 'instant' });
+    grid.innerHTML = games.map((g) => gameLink(g, 'item', `<img src="${escapeHtml(g.icon)}" width="256" height="256" alt=""><b>${escapeHtml(gameText(g, 'name'))}</b><span>${escapeHtml(gameText(g, 'genre'))}</span>`)).join('');
+    goAd(index, 'instant');
     watchClips(track);
     markDot();
   }
@@ -272,18 +303,18 @@
 
   function adStep() {
     const c = cards();
-    return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : 1;
+    return c.length > 1 ? Math.abs(c[1].offsetLeft - c[0].offsetLeft) : 1;
   }
 
   function adAtEnd() {
     const track = document.getElementById('track');
-    return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    return Math.abs(track.scrollLeft) + track.clientWidth >= track.scrollWidth - 4;
   }
 
-  const adIndex = () => Math.round(document.getElementById('track').scrollLeft / adStep());
+  const adIndex = () => Math.round(Math.abs(document.getElementById('track').scrollLeft) / adStep());
 
-  function goAd(i) {
-    document.getElementById('track').scrollTo({ left: i * adStep(), behavior: state.reducedMotion ? 'instant' : 'smooth' });
+  function goAd(i, behavior = state.reducedMotion ? 'instant' : 'smooth') {
+    document.getElementById('track').scrollTo({ left: i * adStep() * (document.documentElement.dir === 'rtl' ? -1 : 1), behavior });
   }
 
   function markDot() {
@@ -314,14 +345,15 @@
   /* Game sheet */
   function renderSheet(game) {
     const { url, store } = gameHref(game);
+    const shotLang = (game.shot_langs || []).includes(state.lang) ? state.lang : 'en';
     const shots = Array.isArray(game.shots) ? game.shots : [];
     const sheet = document.getElementById('sheet');
     sheet.innerHTML = `<button type="button" class="close" aria-label="${escapeHtml(t('close'))}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></button>
       ${clip(game)}
       <div class="sheet-body">
-        <div class="who"><img src="${escapeHtml(game.icon)}" width="72" height="72" alt=""><div><h2 id="sheet-name">${escapeHtml(localized(game.name))}</h2><span>${escapeHtml(localized(game.genre))}</span></div></div>
-        <p>${escapeHtml(localized(game.tagline))}</p>
-        ${shots.length ? `<div class="shots">${shots.map((s) => `<img src="${assetUrl(s)}" width="540" height="960" loading="lazy" alt="">`).join('')}</div>` : ''}
+        <div class="who"><img src="${escapeHtml(game.icon)}" width="72" height="72" alt=""><div><h2 id="sheet-name">${escapeHtml(gameText(game, 'name'))}</h2><span>${escapeHtml(gameText(game, 'genre'))}</span></div></div>
+        <p>${escapeHtml(gameText(game, 'tagline'))}</p>
+        ${shots.length ? `<div class="shots">${shots.map((s) => `<img src="${assetUrl(s, shotLang)}" width="540" height="960" loading="lazy" alt="">`).join('')}</div>` : ''}
         ${url ? `<a class="btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${store === 'ios' ? appStoreIconSvg() : playStoreIconSvg()}<span>${escapeHtml(t(store === 'ios' ? 'ctaAppStore' : 'ctaGooglePlay'))}</span></a>` : `<p class="soon">${escapeHtml(t('comingSoon'))}</p>`}
       </div>`;
     state.open = game.id;
@@ -356,10 +388,20 @@
     if (hash.startsWith('#g-')) openSheet(hash.slice(3));
   }
 
-  function setLanguage(lang, save) {
-    if (!SUPPORTED_LANGS.includes(lang)) return;
+  const loadJson = (file) => fetch(file).then((r) => {
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json();
+  }).catch(() => null);
+
+  const loadText = (lang) => loadJson(`lang/${lang}.json`);
+
+  async function setLanguage(lang) {
+    if (!LANGS.has(lang)) return;
+    safeStorageSet(STORAGE_KEY, lang);
     state.lang = lang;
-    if (save) safeStorageSet(STORAGE_KEY, lang);
+    const text = await loadText(lang);
+    if (state.lang !== lang) return; // Another language was picked meanwhile.
+    state.text = text || state.fallback;
     applyStaticI18n();
     renderGames();
   }
@@ -370,6 +412,7 @@
     const menu = document.getElementById('lang-menu');
     if (!switcher || !btn || !menu) return;
 
+    menu.innerHTML = [...LANGS].map(([code, name]) => `<button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="${code}" lang="${code}" dir="auto">${name}</button>`).join('');
     const items = Array.from(menu.querySelectorAll('[data-lang]'));
 
     function isOpen() {
@@ -379,6 +422,7 @@
     function openMenu(focusFirst) {
       btn.setAttribute('aria-expanded', 'true');
       menu.hidden = false;
+      menu.querySelector('.is-active')?.scrollIntoView({ block: 'center', behavior: 'instant' });
       if (focusFirst) {
         const currentItem = items.find((el) => el.getAttribute('data-lang') === state.lang) || items[0];
         if (currentItem) currentItem.focus();
@@ -432,7 +476,7 @@
     items.forEach((item) => {
       item.addEventListener('click', () => {
         const chosen = item.getAttribute('data-lang');
-        setLanguage(chosen, true);
+        setLanguage(chosen);
         closeMenu(true);
       });
     });
@@ -458,11 +502,7 @@
     setupSheet();
     applyStaticI18n();
 
-    const load = (file) => fetch(file).then((r) => {
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return r.json();
-    }).catch(() => null);
-    [state.i18n, state.games] = await Promise.all([load('i18n.json'), load('games.json')]);
+    [state.text, state.fallback, state.games] = await Promise.all([loadText(state.lang), state.lang === 'en' ? null : loadText('en'), loadJson('games.json')]);
 
     applyStaticI18n();
     renderGames();

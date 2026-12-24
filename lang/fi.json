@@ -1,0 +1,57 @@
+{
+  "navGames": "Pelit",
+  "navAbout": "Tietoa",
+  "navContact": "Yhteys",
+  "langMenuLabel": "Valitse kieli",
+  "heroTitle": "Kaivamme, kunnes hauskuus löytyy.",
+  "heroDesc": "Titoro Games on yhden kehittäjän indiepelistudio, joka kaivaa hauskuutta esiin joka lajityypistä, pulmista puolustukseen, toimintaan, klikkailupeleihin ja roguelikeihin, ja hioo jokaisen pelin loistoonsa.",
+  "ctaGooglePlay": "Lataa: Google Play",
+  "ctaAppStore": "Lataa: App Store",
+  "comingSoon": "Tulossa pian",
+  "loadError": "Pelilistaa ei voitu ladata. Yritä myöhemmin uudelleen.",
+  "contactPrefix": "Kysymykset, palaute tai yhteistyöehdotukset:",
+  "featured": "Suositellut pelit",
+  "allGames": "Kaikki pelit",
+  "prev": "Edellinen",
+  "next": "Seuraava",
+  "close": "Sulje",
+  "footerPrivacy": "Tietosuojakäytäntö",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Värilajittelu",
+      "tagline": "Napauta samanvärisiä pisteitä pikselitaiteeksi! Rentouttava värilajittelupulma.",
+      "genre": "Pulma",
+      "hook": "Pyöritä hihnaa ja viimeistele pikselitaide!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Yhdistele kampauksia, asuja, eriparisilmiä ja värejä söpöön avatariisi!",
+      "genre": "Pukeutuminen",
+      "hook": "Uusi tyyli niin usein kuin haluat!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Etsi pentusi kanssa rannalle haudattuja aarteita",
+      "genre": "Seikkailu",
+      "hook": "Piip piip! Nuuski haudattu aarre esiin"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Sijoita hassuja yksiköitä ja voita hulvattomia automaattitaisteluita",
+      "genre": "Strategia",
+      "hook": "Vartijat, kokit ja hoitajat, hyökkäykseen!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Kokoa eläinsankarisi ja haasta limakuningas",
+      "genre": "Toiminta",
+      "hook": "Juokse eläinystäviesi kanssa!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Kiinnitä aseita pupubussiin ja raivaa tiesi zombien läpi",
+      "genre": "Puolustus",
+      "hook": "Pysäytä zombilauma!"
+    }
+  }
+}

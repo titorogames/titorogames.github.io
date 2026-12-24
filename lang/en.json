@@ -1,0 +1,57 @@
+{
+  "navGames": "Games",
+  "navAbout": "About",
+  "navContact": "Contact",
+  "langMenuLabel": "Choose language",
+  "heroTitle": "We dig until we strike fun.",
+  "heroDesc": "Titoro Games is a solo-dev indie game studio that keeps digging for fun in every genre, from puzzles to defense, action, clickers and roguelikes, and polishes each game until it shines.",
+  "ctaGooglePlay": "Get it on Google Play",
+  "ctaAppStore": "Download on the App Store",
+  "comingSoon": "Coming soon",
+  "loadError": "Could not load the games list. Please refresh or open this page via a web server.",
+  "contactPrefix": "Questions, feedback or business inquiries:",
+  "featured": "Featured games",
+  "allGames": "All games",
+  "prev": "Previous",
+  "next": "Next",
+  "close": "Close",
+  "footerPrivacy": "Privacy Policy",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots : Color Sort",
+      "tagline": "Relaxing pixel-art belt puzzle",
+      "genre": "Puzzle",
+      "hook": "Spin the belt, finish the pixel art!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Dress up and customize your own cute avatar",
+      "genre": "Dress-up",
+      "hook": "A brand-new look, as often as you like!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Hunt for buried treasure on the beach with your pup",
+      "genre": "Adventure",
+      "hook": "Beep beep! Sniff out buried treasure"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Place wacky units and win hilarious auto-battles",
+      "genre": "Strategy",
+      "hook": "Guards, chefs and nurses, charge!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Gather your animal heroes and take on the slime king",
+      "genre": "Action",
+      "hook": "Run with your animal friends!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Bolt weapons onto a bunny bus and blast through the zombies",
+      "genre": "Defense",
+      "hook": "Hold off the zombie horde!"
+    }
+  }
+}

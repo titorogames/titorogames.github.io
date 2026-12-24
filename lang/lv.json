@@ -1,0 +1,57 @@
+{
+  "navGames": "Spēles",
+  "navAbout": "Par mums",
+  "navContact": "Saziņa",
+  "langMenuLabel": "Izvēlies valodu",
+  "heroTitle": "Mēs rokam, līdz atrodam prieku.",
+  "heroDesc": "Titoro Games ir viena izstrādātāja neatkarīga spēļu studija, kas meklē prieku ikvienā žanrā, no mīklām līdz aizsardzībai, asa sižeta, klikšķināšanas un roguelike spēlēm, un slīpē katru spēli, līdz tā mirdz.",
+  "ctaGooglePlay": "Lejupielādē: Google Play",
+  "ctaAppStore": "Lejupielādē: App Store",
+  "comingSoon": "Drīzumā",
+  "loadError": "Neizdevās ielādēt spēļu sarakstu. Mēģini vēlreiz vēlāk.",
+  "contactPrefix": "Jautājumi, atsauksmes vai sadarbības piedāvājumi:",
+  "featured": "Ieteiktās spēles",
+  "allGames": "Visas spēles",
+  "prev": "Iepriekšējā",
+  "next": "Nākamā",
+  "close": "Aizvērt",
+  "footerPrivacy": "Privātuma politika",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Krāsu šķirošana",
+      "tagline": "Šķiro punktus pikseļu mākslā! Relaksējoša krāsu šķirošanas mīkla bez taimera.",
+      "genre": "Mīkla",
+      "hook": "Griez lenti un pabeidz pikseļu mākslu!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Kombinē frizūras, tērpus, dažādas acu krāsas un toņus savam mīļajam avataram!",
+      "genre": "Ģērbšana",
+      "hook": "Jauns izskats, cik bieži vien vēlies!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Kopā ar kucēnu meklē pludmalē apraktus dārgumus",
+      "genre": "Piedzīvojums",
+      "hook": "Pīp pīp! Saod apslēpto dārgumu"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Izvieto trakas vienības un uzvari jautrās automātiskās cīņās",
+      "genre": "Stratēģija",
+      "hook": "Sargi, pavāri un medmāsas, uzbrukumā!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Sapulcini dzīvnieku varoņus un stājies pretī gļotu karalim",
+      "genre": "Asa sižeta",
+      "hook": "Skrien kopā ar dzīvnieku draugiem!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Uzstādi ieročus zaķu autobusam un izlauzies cauri zombijiem",
+      "genre": "Aizsardzība",
+      "hook": "Apturi zombiju baru!"
+    }
+  }
+}

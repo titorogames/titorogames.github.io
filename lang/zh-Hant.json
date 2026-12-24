@@ -1,0 +1,57 @@
+{
+  "navGames": "遊戲",
+  "navAbout": "關於",
+  "navContact": "聯絡",
+  "langMenuLabel": "選擇語言",
+  "heroTitle": "挖到好玩為止。",
+  "heroDesc": "Titoro Games 是一間個人開發的獨立遊戲工作室，從益智、塔防、動作到點擊與 Roguelike，不分類型持續挖掘樂趣，並將每款作品打磨到閃閃發光。",
+  "ctaGooglePlay": "前往 Google Play 下載",
+  "ctaAppStore": "前往 App Store 下載",
+  "comingSoon": "即將推出",
+  "loadError": "無法載入遊戲列表，請稍後再試。",
+  "contactPrefix": "問題、意見或商務合作：",
+  "featured": "精選遊戲",
+  "allGames": "所有遊戲",
+  "prev": "上一個",
+  "next": "下一個",
+  "close": "關閉",
+  "footerPrivacy": "隱私權政策",
+  "games": {
+    "loopingdots": {
+      "name": "盧平多茨：像素圖顏色排序益智",
+      "tagline": "輕點同色圓點，拼出可愛像素圖！沒有時間限制的療癒顏色排序益智遊戲，單手就能隨時輕鬆遊玩。",
+      "genre": "益智",
+      "hook": "轉動輸送帶，拼出像素畫！"
+    },
+    "avaava": {
+      "name": "阿酷阿酷 角色製作2",
+      "tagline": "髮型、服裝、異色瞳與自由調色，隨心搭配專屬於你的可愛角色！",
+      "genre": "裝扮",
+      "hook": "想換多少次造型都行！"
+    },
+    "metaldetectingdog2": {
+      "name": "尋寶探測犬 2",
+      "tagline": "和小狗一起在海灘尋找埋藏的寶藏",
+      "genre": "探險",
+      "hook": "嗶嗶！找出沙子裡的寶藏"
+    },
+    "crazybattlesimulator": {
+      "name": "瘋狂戰鬥模擬器",
+      "tagline": "派出古怪單位，在爆笑的自動戰鬥中獲勝",
+      "genre": "策略",
+      "hook": "保全、廚師、護理師，出動！"
+    },
+    "pawpawrush2": {
+      "name": "爪爪衝刺 2",
+      "tagline": "集結動物英雄，挑戰史萊姆王的冒險",
+      "genre": "動作",
+      "hook": "和動物夥伴一起衝！"
+    },
+    "bunnybusdefense": {
+      "name": "兔兔巴士防禦戰",
+      "tagline": "為兔子巴士裝上武器，擋住殭屍大軍",
+      "genre": "防禦",
+      "hook": "擋住湧來的殭屍！"
+    }
+  }
+}

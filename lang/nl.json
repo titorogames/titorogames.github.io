@@ -1,0 +1,57 @@
+{
+  "navGames": "Games",
+  "navAbout": "Over ons",
+  "navContact": "Contact",
+  "langMenuLabel": "Kies een taal",
+  "heroTitle": "We graven tot we plezier vinden.",
+  "heroDesc": "Titoro Games is een indiestudio van één persoon die in elk genre naar plezier graaft, van puzzels tot defense, actie, clickers en roguelikes, en elke game oppoetst tot die glanst.",
+  "ctaGooglePlay": "Download via Google Play",
+  "ctaAppStore": "Download via App Store",
+  "comingSoon": "Binnenkort",
+  "loadError": "De lijst met games kon niet worden geladen. Probeer het later opnieuw.",
+  "contactPrefix": "Vragen, feedback of zakelijke verzoeken:",
+  "featured": "Uitgelichte games",
+  "allGames": "Alle games",
+  "prev": "Vorige",
+  "next": "Volgende",
+  "close": "Sluiten",
+  "footerPrivacy": "Privacybeleid",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Kleuren sorteren",
+      "tagline": "Tik en sorteer stippen tot pixel art! Relaxte kleurenpuzzel zonder timer.",
+      "genre": "Puzzel",
+      "hook": "Draai de band en maak de pixelart af!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Combineer kapsels, outfits, tweekleurige ogen & kleuren voor je eigen avatar!",
+      "genre": "Styling",
+      "hook": "Een nieuwe look, zo vaak je wilt!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Zoek met je puppy naar begraven schatten op het strand",
+      "genre": "Avontuur",
+      "hook": "Piep piep! Snuffel de begraven schat op"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Zet maffe eenheden neer en win hilarische automatische gevechten",
+      "genre": "Strategie",
+      "hook": "Bewakers, koks en verplegers, ten aanval!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Verzamel je dierenhelden en neem het op tegen de slijmkoning",
+      "genre": "Actie",
+      "hook": "Ren met je dierenvrienden!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Zet wapens op een konijnenbus en baan je een weg door de zombies",
+      "genre": "Verdediging",
+      "hook": "Houd de zombiehorde tegen!"
+    }
+  }
+}

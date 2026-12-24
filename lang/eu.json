@@ -1,0 +1,57 @@
+{
+  "navGames": "Jokoak",
+  "navAbout": "Guri buruz",
+  "navContact": "Kontaktua",
+  "langMenuLabel": "Aukeratu hizkuntza",
+  "heroTitle": "Dibertsioa aurkitu arte zulatzen dugu.",
+  "heroDesc": "Titoro Games pertsona bakarreko indie estudioa da: genero guztietan bilatzen du dibertsioa, puzzleetatik defentsa, akzio, clicker eta roguelike jokoetara, eta joko bakoitza distira egin arte leuntzen du.",
+  "ctaGooglePlay": "Deskargatu: Google Play",
+  "ctaAppStore": "Deskargatu: App Store",
+  "comingSoon": "Laster",
+  "loadError": "Ezin izan da jokoen zerrenda kargatu. Saiatu berriro geroago.",
+  "contactPrefix": "Galderak, iritziak edo negozio-kontuak:",
+  "featured": "Joko nabarmenduak",
+  "allGames": "Joko guztiak",
+  "prev": "Aurrekoa",
+  "next": "Hurrengoa",
+  "close": "Itxi",
+  "footerPrivacy": "Pribatutasun-politika",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Kolore-puzzlea",
+      "tagline": "Sakatu puntuak pixel-artea osatzeko! Denbora-mugarik gabeko kolore-puzzlea.",
+      "genre": "Puzzlea",
+      "hook": "Biratu zinta eta osatu pixel-artea!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Nahastu orrazkerak, arropak, bi koloretako begiak eta tonuak zure avatarrean!",
+      "genre": "Janztea",
+      "hook": "Itxura berria, nahi adina aldiz!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Bilatu hondartzan lurperatutako altxorrak zure txakurkumearekin",
+      "genre": "Abentura",
+      "hook": "Bip bip! Usaindu lurperatutako altxorra"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Kokatu unitate zoroak eta irabazi borroka automatiko barregarriak",
+      "genre": "Estrategia",
+      "hook": "Zaindariak, sukaldariak eta erizainak, erasora!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Bildu animalia-heroiak eta egin aurre slime erregeari",
+      "genre": "Akzioa",
+      "hook": "Egin korrika animalia-lagunekin!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Jarri armak untxi-autobusean eta ireki bidea zonbien artean",
+      "genre": "Defentsa",
+      "hook": "Geldiarazi zonbi-taldea!"
+    }
+  }
+}

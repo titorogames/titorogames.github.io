@@ -1,0 +1,57 @@
+{
+  "navGames": "Spiele",
+  "navAbout": "Über uns",
+  "navContact": "Kontakt",
+  "langMenuLabel": "Sprache wählen",
+  "heroTitle": "Wir graben, bis der Spaß kommt.",
+  "heroDesc": "Titoro Games ist ein Ein-Personen-Indie-Studio, das in jedem Genre nach Spaß gräbt, von Puzzles über Defense, Action und Clicker bis zu Roguelikes, und jedes Spiel poliert, bis es glänzt.",
+  "ctaGooglePlay": "Bei Google Play laden",
+  "ctaAppStore": "Im App Store laden",
+  "comingSoon": "Demnächst",
+  "loadError": "Die Spieleliste konnte nicht geladen werden. Bitte versuche es später noch einmal.",
+  "contactPrefix": "Fragen, Feedback oder geschäftliche Anfragen:",
+  "featured": "Empfohlene Spiele",
+  "allGames": "Alle Spiele",
+  "prev": "Zurück",
+  "next": "Weiter",
+  "close": "Schließen",
+  "footerPrivacy": "Datenschutzerklärung",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Farben sortieren",
+      "tagline": "Tippe gleiche Punkte für Pixel-Art! Entspanntes Farbsortier-Puzzle ohne Timer.",
+      "genre": "Puzzle",
+      "hook": "Dreh das Band und vollende die Pixel-Art!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Kombiniere Frisuren, Outfits, bunte Augen & Farben für deinen süßen Avatar!",
+      "genre": "Styling",
+      "hook": "Ein neuer Look, so oft du willst!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Such mit deinem Welpen nach vergrabenen Schätzen am Strand",
+      "genre": "Abenteuer",
+      "hook": "Piep piep! Erschnüffle den Schatz im Sand"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Stell verrückte Einheiten auf und gewinne urkomische Auto-Kämpfe",
+      "genre": "Strategie",
+      "hook": "Wachen, Köche und Pfleger, Attacke!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Versammle deine Tierhelden und stell dich dem Schleimkönig",
+      "genre": "Action",
+      "hook": "Lauf mit deinen Tierfreunden!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Rüste einen Hasenbus mit Waffen aus und brich durch die Zombies",
+      "genre": "Verteidigung",
+      "hook": "Halte die Zombiehorde auf!"
+    }
+  }
+}

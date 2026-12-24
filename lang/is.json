@@ -1,0 +1,57 @@
+{
+  "navGames": "Leikir",
+  "navAbout": "Um okkur",
+  "navContact": "Hafa samband",
+  "langMenuLabel": "Veldu tungumál",
+  "heroTitle": "Við gröfum þar til við finnum fjörið.",
+  "heroDesc": "Titoro Games er sjálfstætt leikjastúdíó eins þróunaraðila sem grefur eftir fjöri í öllum flokkum, allt frá þrautum til varnar-, hasar-, smelli- og roguelike-leikja, og pússar hvern leik þar til hann glansar.",
+  "ctaGooglePlay": "Sækja á Google Play",
+  "ctaAppStore": "Sækja á App Store",
+  "comingSoon": "Væntanlegt",
+  "loadError": "Ekki tókst að sækja leikjalistann. Reyndu aftur síðar.",
+  "contactPrefix": "Spurningar, ábendingar eða viðskiptaerindi:",
+  "featured": "Valdir leikir",
+  "allGames": "Allir leikir",
+  "prev": "Fyrri",
+  "next": "Næsta",
+  "close": "Loka",
+  "footerPrivacy": "Persónuverndarstefna",
+  "games": {
+    "loopingdots": {
+      "name": "Looping Dots: Litaröðunar­þraut",
+      "tagline": "Ýttu á samsvarandi punkta í pixlamynd! Róleg litaröðunarþraut án tímamarka.",
+      "genre": "Þraut",
+      "hook": "Snúðu bandinu og kláraðu pixlamyndina!"
+    },
+    "avaava": {
+      "name": "AkuAku Avatar Maker 2",
+      "tagline": "Blandaðu hárgreiðslum, fötum, tveimur augnlitum og litum fyrir sætan avatar!",
+      "genre": "Klæðaleikur",
+      "hook": "Nýtt útlit eins oft og þú vilt!"
+    },
+    "metaldetectingdog2": {
+      "name": "Metal Detecting Dog 2",
+      "tagline": "Leitaðu að gröfnum fjársjóði á ströndinni með hvolpinum þínum",
+      "genre": "Ævintýri",
+      "hook": "Bíp bíp! Þefaðu uppi grafna fjársjóðinn"
+    },
+    "crazybattlesimulator": {
+      "name": "Crazy Battle Simulator",
+      "tagline": "Raðaðu upp kostulegum liðsmönnum og sigraðu í sprenghlægilegum sjálfvirkum bardögum",
+      "genre": "Herkænska",
+      "hook": "Verðir, kokkar og hjúkrunarfólk, áfram!"
+    },
+    "pawpawrush2": {
+      "name": "PawPaw Rush 2",
+      "tagline": "Safnaðu dýrahetjunum saman og taktu slaginn við slímkónginn",
+      "genre": "Hasar",
+      "hook": "Hlauptu með dýravinum þínum!"
+    },
+    "bunnybusdefense": {
+      "name": "Bunny Bus Defense",
+      "tagline": "Festu vopn á kanínurútu og ryddu þér leið gegnum uppvakningana",
+      "genre": "Vörn",
+      "hook": "Stöðvaðu uppvakningahjörðina!"
+    }
+  }
+}

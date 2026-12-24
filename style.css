@@ -2,6 +2,7 @@
 @font-face { font-family:"Titoro KO"; src:url(fonts/jua-ko.woff2) format("woff2"); font-display:swap; }
 @font-face { font-family:"Titoro JA"; src:url(fonts/mplus-ja.woff2) format("woff2"); font-display:swap; }
 @font-face { font-family:"Titoro ZH"; src:url(fonts/kuaile-zh.woff2) format("woff2"); font-display:swap; }
+@font-face { font-family:"Titoro World"; src:url(fonts/mplus-world.woff2) format("woff2"); font-weight:400 800; font-display:swap; }
 
 :root {
   color-scheme:light;
@@ -12,11 +13,16 @@
 :lang(ko) { --display:Fredoka,"Titoro KO",var(--sans); --bold:400; }
 :lang(ja) { --sans:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",Meiryo,"Noto Sans JP",sans-serif; --display:Fredoka,"Titoro JA",var(--sans); --bold:600; }
 :lang(zh-Hans) { --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; --display:Fredoka,"Titoro ZH",var(--sans); --bold:400; }
+:lang(zh-Hant) { --sans:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif; --bold:700; }
+:lang(ur) { --sans:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif; }
+:is(:lang(ar),:lang(ur),:lang(th),:lang(hi),:lang(mr),:lang(ne),:lang(bn),:lang(ta),:lang(te),:lang(gu)) { --bold:700; }
+/* Letters Fredoka does not have */
+:is(:lang(pl),:lang(cs),:lang(ro),:lang(hu),:lang(sk),:lang(hr),:lang(sl),:lang(lv),:lang(lt),:lang(bs),:lang(vi),:lang(tr),:lang(az),:lang(uz),:lang(ru),:lang(uk),:lang(be),:lang(bg),:lang(sr),:lang(mk),:lang(kk),:lang(mn),:lang(el)) { --display:"Titoro World",var(--sans); }
 
 * { box-sizing:border-box; min-width:0; }
 html { scroll-behavior:smooth; scroll-padding-top:84px; -webkit-text-size-adjust:100%; }
 body { margin:0; background:#fff; color:var(--ink); font:16px/1.6 var(--sans); word-break:keep-all; overflow-wrap:anywhere; }
-body:lang(ja), body:lang(zh-Hans) { word-break:normal; }
+body:lang(ja), body:lang(zh) { word-break:normal; }
 img, svg, video { display:block; max-width:100%; }
 img { height:auto; }
 button { font:inherit; color:inherit; border:0; padding:0; background:none; text-align:inherit; cursor:pointer; }
@@ -29,33 +35,33 @@ h1, h2 { font:var(--bold) 1.5rem/1.2 var(--display); }
 /* Header */
 .top { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line); padding:env(safe-area-inset-top) var(--edge) 0; }
 .bar { height:64px; display:flex; align-items:center; gap:4px; }
-.brand { display:flex; align-items:center; gap:10px; margin-right:auto; text-decoration:none; font:600 1.25rem var(--display); white-space:nowrap; }
+.brand { flex:none; display:flex; align-items:center; gap:10px; margin-inline-end:auto; text-decoration:none; font:600 1.25rem Fredoka,var(--sans); white-space:nowrap; }
 .brand img { width:42px; height:42px; border-radius:11px; }
-nav { display:flex; }
+/* Links that do not fit in a long language wrap out of sight; the page is short enough to scroll. */
+nav { display:flex; flex-wrap:wrap; justify-content:flex-end; height:44px; overflow:hidden; }
 nav a, .lang-btn { display:flex; align-items:center; gap:6px; min-height:44px; padding:0 12px; border-radius:12px; text-decoration:none; color:var(--soft); font-weight:600; font-size:.95rem; white-space:nowrap; }
 nav a:hover, .lang-btn:hover, .lang-item:hover { background:var(--card); color:var(--ink); }
-.lang-switcher { position:relative; margin-right:-12px; }
+.lang-switcher { flex:none; position:relative; margin-inline-end:-12px; }
 .lang-btn svg { width:20px; flex:none; }
-.lang-menu { position:absolute; right:0; top:calc(100% + 8px); min-width:170px; padding:6px; background:#fff; border-radius:16px; box-shadow:0 8px 30px #241f2e33; }
-.lang-item { width:100%; min-height:46px; padding:0 14px; display:flex; align-items:center; justify-content:space-between; border-radius:11px; }
-.lang-item .check { opacity:0; }
-.lang-item.is-active { font-weight:700; }
-.lang-item.is-active .check { opacity:1; }
+.lang-menu { position:absolute; inset-inline-end:0; top:calc(100% + 8px); width:min(620px,100vw - 28px); max-height:min(70vh,560px); overflow-y:auto; overscroll-behavior:contain; padding:8px; display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:2px; background:#fff; border-radius:16px; box-shadow:0 8px 30px #241f2e33; }
+.lang-item { min-height:46px; padding:4px 14px; border-radius:11px; text-align:start; font-family:system-ui,-apple-system,"Segoe UI","Noto Sans",sans-serif; }
+.lang-item.is-active { font-weight:700; background:var(--ink); color:#fff; }
 
 /* Banner */
 .ads { position:relative; padding:22px var(--edge) 0; }
 .track { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; border-radius:18px; }
 .track::-webkit-scrollbar { display:none; }
-.ad { flex:0 0 calc(50% - 8px); scroll-snap-align:start; display:block; border-radius:18px; overflow:hidden; background:var(--card); text-decoration:none; }
+.ad { flex:0 0 calc(50% - 8px); scroll-snap-align:start; display:flex; flex-direction:column; border-radius:18px; overflow:hidden; background:var(--card); text-decoration:none; }
 .ad:focus-visible { outline-offset:-3px; }
-.cap { display:flex; align-items:baseline; gap:12px; padding:13px 18px 15px; line-height:1.3; }
-.cap b { flex:none; font:var(--bold) 1.3rem/1.3 var(--display); }
-.cap span { color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cap { display:block; padding:12px 18px 14px; line-height:1.3; }
+.cap b { display:block; font:var(--bold) 1.3rem/1.3 var(--display); }
+.cap span { display:block; margin-top:2px; color:var(--soft); }
 .arrow { position:absolute; z-index:2; top:calc(50% - 38px); width:46px; height:46px; display:grid; place-items:center; border-radius:50%; background:#fff; box-shadow:0 2px 12px #241f2e40; }
 .arrow:hover { background:var(--card); }
 .arrow svg, .close svg { width:20px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
-.prev { left:calc(var(--edge) - 16px); }
-.next { right:calc(var(--edge) - 16px); }
+.prev { inset-inline-start:calc(var(--edge) - 16px); }
+.next { inset-inline-end:calc(var(--edge) - 16px); }
+:dir(rtl) > .arrow svg { transform:scaleX(-1); }
 .dots { display:flex; justify-content:center; gap:7px; margin-top:12px; }
 .dots i { width:8px; height:8px; border-radius:8px; background:#d9d4e0; transition:width .25s, background .25s; }
 .dots .on { width:24px; background:var(--ink); }
@@ -84,7 +90,7 @@ dialog::backdrop { background:#241f2e99; }
 dialog[open] { animation:sheet .28s cubic-bezier(.2,.9,.3,1); }
 @keyframes sheet { from { transform:translateY(40px); opacity:0; } }
 html:has(dialog[open]) { overflow:hidden; }
-.close { position:absolute; z-index:3; right:12px; top:12px; width:44px; height:44px; display:grid; place-items:center; border-radius:50%; background:#fff; box-shadow:0 2px 10px #0003; }
+.close { position:absolute; z-index:3; inset-inline-end:12px; top:12px; width:44px; height:44px; display:grid; place-items:center; border-radius:50%; background:#fff; box-shadow:0 2px 10px #0003; }
 .sheet-body { padding:18px 20px 22px; display:grid; gap:14px; }
 .who { display:flex; align-items:center; gap:14px; }
 .who img { width:64px; border-radius:22%; flex:none; }
@@ -98,7 +104,7 @@ html:has(dialog[open]) { overflow:hidden; }
 .soon { background:var(--card); color:var(--soft); }
 
 /* Clips */
-.clip { position:relative; aspect-ratio:16/9; overflow:hidden; container-type:inline-size; background:var(--card); }
+.clip { flex:none; direction:ltr; position:relative; aspect-ratio:16/9; overflow:hidden; container-type:inline-size; background:var(--card); }
 .clip > * { position:absolute; animation-play-state:paused !important; }
 .clip.play > * { animation-play-state:running !important; }
 .clip .plain { height:100%; left:50%; transform:translateX(-50%); }
@@ -129,7 +135,6 @@ html:has(dialog[open]) { overflow:hidden; }
 @keyframes drive { 0% { scale:.25; } 35%, 80% { scale:1; } 100% { scale:2.6; } }
 @keyframes shake { 50% { translate:0 2px; } }
 
-@media (max-width:1000px) and (min-width:761px) { .cap { display:block; } .cap span { display:block; } }
 @media (max-width:760px) {
   :root { --edge:14px; }
   html { scroll-padding-top:66px; }
@@ -142,9 +147,9 @@ html:has(dialog[open]) { overflow:hidden; }
   .ads { padding:14px 0 0; }
   .track { gap:10px; padding:0 var(--edge); scroll-padding:0 var(--edge); border-radius:0; }
   .ad { flex-basis:min(88%,420px); border-radius:15px; }
-  .cap { display:block; padding:9px 14px 11px; }
+  .cap { padding:9px 14px 11px; }
   .cap b { font-size:1.1rem; }
-  .cap span { display:block; font-size:.9rem; }
+  .cap span { font-size:.9rem; }
   .arrow { display:none; }
   h1 { font-size:1.25rem; }
   #games { padding-top:14px; padding-bottom:36px; }
